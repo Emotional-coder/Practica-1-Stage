@@ -39,8 +39,7 @@ Kanban-доска: ![Kanban](screenshots/kanban_html.png)
  
 Вход (телефон): ![Вход мобильный](screenshots/index_html(телефон).png)
 
-Kanban (телефон): ![Kanban мобильный](screenshots/kanban_html_телефон_1рис.png)
-                  ![Kanban мобильный](screenshots/kanban_html_телефон_2рис.png)
+Kanban (телефон): ![Kanban мобильный](screenshots/kanban_html(телефон,%201%20рис.).png) ![Kanban мобильный](screenshots/kanban_html(телефон,%202%20рис.).png)
 
 Мои задачи (телефон): ![Мои задачи мобильные](screenshots/my-tasks_html(телефон).png)
 
