@@ -31,7 +31,7 @@ Kanban-доска: ![Kanban](screenshots/kanban_html.png)
 
 Профиль: ![Профиль](screenshots/profile_html.png)
 
-Админка (Пользователи):** ![Админка](screenshots/admin-users_html.png)
+Админка (Пользователи): ![Админка](screenshots/admin-users_html.png)
 
 
  Мобильная версия
@@ -39,7 +39,8 @@ Kanban-доска: ![Kanban](screenshots/kanban_html.png)
  
 Вход (телефон): ![Вход мобильный](screenshots/index_html(телефон).png)
 
-Kanban (телефон): ![Kanban мобильный](screenshots/kanban_html(телефон).png)
+Kanban (телефон): ![Kanban мобильный](screenshots/kanban_html(телефон_1рис).png)
+                  ![Kanban мобильный](screenshots/kanban_html(телефон_2рис).png)
 
 Мои задачи (телефон): ![Мои задачи мобильные](screenshots/my-tasks_html(телефон).png)
 
