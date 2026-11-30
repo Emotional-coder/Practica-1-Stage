@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач | ProjectHub</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="my-tasks.html">
+      <span class="brand__mark" aria-hidden="true">P</span> ProjectHub
+    </a>
+    <form class="topbar__search" role="search">
+      <label class="sr-only" for="q">Поиск</label>
+      <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
+    </form>
+    <span class="spacer"></span>
+    <a class="user-chip" href="profile.html">
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
+      <span class="badge badge--muted">Руководитель</span>
+    </a>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link" href="my-tasks.html">Мои задачи</a>
+      <a class="nav__link" href="projects.html">Проекты</a>
+      <a class="nav__link" href="kanban.html">Kanban-доска</a>
+      <a class="nav__link is-active" href="tasks.html" aria-current="page">Задачи</a>
+      <a class="nav__link" href="calendar.html">Календарь</a>
+      <a class="nav__link" href="reports.html">Отчёты</a>
+      <p class="nav__label">Администрирование</p>
+      <a class="nav__link" href="admin-users.html">Пользователи</a>
+      <a class="nav__link" href="admin-roles.html">Роли</a>
+      <a class="nav__link" href="admin-log.html">Журнал</a>
+      <p class="nav__label">Аккаунт</p>
+      <a class="nav__link" href="profile.html">Профиль</a>
+      <a class="nav__link" href="index.html">Выйти</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page-head">
+      <h1>Все задачи</h1>
+      <button class="btn btn--primary">+ Новая задача</button>
+    </div>
+
+    <form class="filters">
+      <div class="filters__row">
+        <div class="filters__item">
+          <label class="label">Поиск</label>
+          <input class="input" placeholder="Название задачи...">
+        </div>
+        <div class="filters__item">
+          <label class="label">Проект</label>
+          <select class="select">
+            <option>Все проекты</option>
+            <option>Сайт компании</option>
+          </select>
+        </div>
+        <div class="filters__item">
+          <label class="label">Статус</label>
+          <select class="select">
+            <option>Любой</option>
+            <option>В работе</option>
+          </select>
+        </div>
+        <span class="spacer"></span>
+        <button class="btn btn--sm">Найти</button>
+      </div>
+    </form>
+
+    <section class="card">
+      <div class="card__body" style="padding:0">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Задача</th>
+              <th>Проект</th>
+              <th>Исполнитель</th>
+              <th>Срок</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>142</td>
+              <td><a href="task.html">Реализовать авторизацию</a></td>
+              <td>Сайт компании</td>
+              <td><span class="avatar">МС</span> М. Соколова</td>
+              <td>19.12</td>
+              <td><span class="badge badge--doing">В работе</span></td>
+            </tr>
+            <tr>
+              <td>138</td>
+              <td><a href="task.html">Спроектировать схему БД</a></td>
+              <td>Сайт компании</td>
+              <td><span class="avatar">ИП</span> И. Петров</td>
+              <td class="badge--danger">14.12</td>
+              <td><span class="badge badge--doing">В работе</span></td>
+            </tr>
+            <tr>
+              <td>147</td>
+              <td><a href="task.html">Личный кабинет</a></td>
+              <td>Сайт компании</td>
+              <td>—</td>
+              <td>25.12</td>
+              <td><span class="badge badge--todo">Бэклог</span></td>
+            </tr>
+            <tr>
+              <td>151</td>
+              <td><a href="task.html">Разграничение прав</a></td>
+              <td>Сайт компании</td>
+              <td>—</td>
+              <td>28.12</td>
+              <td><span class="badge badge--todo">Бэклог</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

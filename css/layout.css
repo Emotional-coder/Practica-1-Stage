@@ -1,0 +1,85 @@
+/*Оболочка приложения*/
+.app{
+  display:grid;
+  grid-template-columns:var(--sidebar-w) minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  grid-template-areas:"top top" "side main";
+  min-height:100vh;
+}
+
+/*Верхняя панель*/
+.topbar{
+  grid-area:top;position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:var(--sp-4);
+  height:var(--topbar-h);padding:0 var(--sp-4);
+  background:var(--c-surface);border-bottom:1px solid var(--c-border);
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:750;font-size:15px;color:var(--c-text)}
+.brand:hover{text-decoration:none}
+.brand__mark{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:var(--c-primary);color:#fff;font-size:13px;font-weight:800;
+}
+.topbar__search{max-width:320px;flex:1}
+.user-chip{
+  display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;
+  border:1px solid var(--c-border);border-radius:var(--r-pill);
+  background:var(--c-surface);color:var(--c-text);font-size:13px;
+}
+.user-chip:hover{background:var(--c-surface-2);text-decoration:none}
+
+/*Боковая навигация*/
+.sidebar{
+  grid-area:side;position:sticky;top:var(--topbar-h);
+  height:calc(100vh - var(--topbar-h));overflow-y:auto;
+  padding:var(--sp-3) 10px;
+  background:var(--c-surface);border-right:1px solid var(--c-border);
+}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav__label{
+  margin:14px 8px 4px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--c-text-muted);
+}
+.nav__link{
+  display:block;padding:8px 10px;border-radius:var(--r-sm);
+  font-size:14px;font-weight:520;color:var(--c-text);
+}
+.nav__link:hover{background:var(--c-surface-2);text-decoration:none}
+.nav__link.is-active{background:var(--c-primary-soft);color:var(--c-primary);font-weight:650}
+
+/*Контент*/
+.main{grid-area:main;padding:var(--sp-5);min-width:0}
+
+.page-head{
+  display:flex;flex-wrap:wrap;gap:var(--sp-4);
+  align-items:flex-start;justify-content:space-between;
+  margin-bottom:var(--sp-5);
+}
+.page-head h1{margin:0}
+.page-head__actions{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.breadcrumbs{margin:0 0 6px;font-size:13px;color:var(--c-text-muted)}
+
+/*Двухколоночный макет (карточка задачи)*/
+.grid-2{
+  display:grid;grid-template-columns:minmax(0,1fr) 320px;
+  gap:var(--sp-4);align-items:start;
+}
+
+/*Сетка карточек*/
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--sp-4)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--sp-3)}
+
+/*Адаптив*/
+@media (max-width:1000px){
+  .app{grid-template-columns:1fr;grid-template-areas:"top" "side" "main"}
+  .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--c-border);padding:8px}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px}
+  .nav__label{display:none}
+  .nav__link{white-space:nowrap}
+  .main{padding:var(--sp-4)}
+  .grid-2{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .topbar__search{display:none}
+  .page-head h1{font-size:1.25rem}
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация | ProjectHub</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<main class="auth">
+  <section class="auth__card card" aria-labelledby="reg-title">
+    <div class="auth__brand"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</div>
+    <h1 id="reg-title">Создать аккаунт</h1>
+    <form action="my-tasks.html" method="get" novalidate>
+      <div class="field">
+        <label for="reg-name">Имя и фамилия</label>
+        <input class="input" id="reg-name" type="text" placeholder="Иван Петров" required>
+      </div>
+      <div class="field">
+        <label for="reg-email">E-mail</label>
+        <input class="input" id="reg-email" type="email" placeholder="ivan@example.com" required>
+      </div>
+      <div class="field">
+        <label for="reg-password">Пароль</label>
+        <input class="input input--error" id="reg-password" type="password" aria-describedby="pw-err" aria-invalid="true">
+        <span class="error-text" id="pw-err">Пароль должен содержать не менее 8 символов</span>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" required> Согласен с правилами</label>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Зарегистрироваться</button>
+    </form>
+    <p class="auth__foot">Уже есть аккаунт? <a href="index.html">Войти</a></p>
+  </section>
+</main>
+</body>
+</html>

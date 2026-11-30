@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Календарь | ProjectHub</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
+    <span class="spacer"></span>
+    <a class="user-chip" href="profile.html">
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
+    </a>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link" href="my-tasks.html">Мои задачи</a>
+      <a class="nav__link" href="projects.html">Проекты</a>
+      <a class="nav__link" href="kanban.html">Kanban-доска</a>
+      <a class="nav__link" href="tasks.html">Задачи</a>
+      <a class="nav__link is-active" href="calendar.html" aria-current="page">Календарь</a>
+      <a class="nav__link" href="reports.html">Отчёты</a>
+      <p class="nav__label">Администрирование</p>
+      <a class="nav__link" href="admin-users.html">Пользователи</a>
+      <a class="nav__link" href="admin-roles.html">Роли</a>
+      <a class="nav__link" href="admin-log.html">Журнал</a>
+      <p class="nav__label">Аккаунт</p>
+      <a class="nav__link" href="profile.html">Профиль</a>
+      <a class="nav__link" href="index.html">Выйти</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page-head">
+      <h1>Календарь и сроки</h1>
+      <div class="page-head__actions">
+        <select class="select" style="width:auto">
+          <option>Все проекты</option>
+          <option>Сайт компании</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="card" style="margin-bottom:24px">
+      <div class="card__head">
+        <h2 class="card__title">Декабрь 2025</h2>
+        <div class="row">
+          <button class="btn btn--sm">&larr;</button>
+          <button class="btn btn--sm">Сегодня</button>
+          <button class="btn btn--sm">&rarr;</button>
+        </div>
+      </div>
+      <div class="card__body">
+        <div class="cal">
+          <div class="cal__dow">Пн</div>
+          <div class="cal__dow">Вт</div>
+          <div class="cal__dow">Ср</div>
+          <div class="cal__dow">Чт</div>
+          <div class="cal__dow">Пт</div>
+          <div class="cal__dow">Сб</div>
+          <div class="cal__dow">Вс</div>
+
+          
+          <div class="cal__day cal__day--out"><span class="cal__num">1</span></div>
+          <div class="cal__day cal__day--out"><span class="cal__num">2</span></div>
+          <div class="cal__day cal__day--out"><span class="cal__num">3</span></div>
+          <div class="cal__day cal__day--out"><span class="cal__num">4</span></div>
+          <div class="cal__day cal__day--out"><span class="cal__num">5</span></div>
+          <div class="cal__day cal__day--out"><span class="cal__num">6</span></div>
+          <div class="cal__day cal__day--out"><span class="cal__num">7</span></div>
+
+          
+          <div class="cal__day"><span class="cal__num">8</span><div class="cal__ev cal__ev--done">Зарегистрировать домен</div></div>
+          <div class="cal__day"><span class="cal__num">9</span></div>
+          <div class="cal__day"><span class="cal__num">10</span><div class="cal__ev">Составить смету</div></div>
+          <div class="cal__day"><span class="cal__num">11</span></div>
+          <div class="cal__day"><span class="cal__num">12</span><div class="cal__ev cal__ev--done">Встреча с заказчиком</div></div>
+          <div class="cal__day"><span class="cal__num">13</span></div>
+          <div class="cal__day"><span class="cal__num">14</span><div class="cal__ev cal__ev--overdue">Схема БД</div></div>
+
+          
+          <div class="cal__day cal__day--today"><span class="cal__num">15</span><div class="cal__ev">Цветовая схема</div></div>
+          <div class="cal__day"><span class="cal__num">16</span></div>
+          <div class="cal__day"><span class="cal__num">17</span></div>
+          <div class="cal__day"><span class="cal__num">18</span><div class="cal__ev">Свёрстать главную</div></div>
+          <div class="cal__day"><span class="cal__num">19</span><div class="cal__ev">Авторизация PHP</div></div>
+          <div class="cal__day"><span class="cal__num">20</span></div>
+          <div class="cal__day"><span class="cal__num">21</span></div>
+
+          
+          <div class="cal__day"><span class="cal__num">22</span><div class="cal__ev">Проверить тексты</div></div>
+          <div class="cal__day"><span class="cal__num">23</span></div>
+          <div class="cal__day"><span class="cal__num">24</span></div>
+          <div class="cal__day"><span class="cal__num">25</span></div>
+          <div class="cal__day"><span class="cal__num">26</span></div>
+          <div class="cal__day"><span class="cal__num">27</span></div>
+          <div class="cal__day"><span class="cal__num">28</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__head">
+        <h2 class="card__title">Зависимости задач (А → Б → В)</h2>
+      </div>
+      <div class="card__body">
+        <div class="alert alert--warning">
+          <span>⚠</span>
+          <div><strong>Внимание!</strong> Задача «Личный кабинет» не может быть начата, пока не завершена «Авторизация».</div>
+        </div>
+        <ul class="stack" style="gap:8px">
+          <li class="row">
+            <span class="badge badge--done">Готово</span>
+            <span>#138 Спроектировать схему базы данных</span>
+          </li>
+          <li class="row" style="padding-left:20px; color:var(--c-text-muted)">&darr;</li>
+          <li class="row">
+            <span class="badge badge--doing">В работе</span>
+            <span>#142 Реализовать авторизацию на PHP</span>
+          </li>
+          <li class="row" style="padding-left:20px; color:var(--c-text-muted)">&darr;</li>
+          <li class="row">
+            <span class="badge badge--blocked">Заблокирована</span>
+            <span>#147 Личный кабинет пользователя</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

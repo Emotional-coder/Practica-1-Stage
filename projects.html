@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты | ProjectHub</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
+    <form class="topbar__search" role="search">
+      <label class="sr-only" for="q">Поиск</label>
+      <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
+    </form>
+    <span class="spacer"></span>
+    <a class="user-chip" href="profile.html">
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
+      <span class="badge badge--muted">Руководитель</span>
+    </a>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link" href="my-tasks.html">Мои задачи</a>
+      <a class="nav__link is-active" href="projects.html" aria-current="page">Проекты</a>
+      <a class="nav__link" href="kanban.html">Kanban-доска</a>
+      <a class="nav__link" href="tasks.html">Задачи</a>
+      <a class="nav__link" href="calendar.html">Календарь</a>
+      <a class="nav__link" href="reports.html">Отчёты</a>
+      <p class="nav__label">Администрирование</p>
+      <a class="nav__link" href="admin-users.html">Пользователи</a>
+      <a class="nav__link" href="admin-roles.html">Роли</a>
+      <a class="nav__link" href="admin-log.html">Журнал</a>
+      <p class="nav__label">Аккаунт</p>
+      <a class="nav__link" href="profile.html">Профиль</a>
+      <a class="nav__link" href="index.html">Выйти</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page-head">
+      <h1>Проекты</h1>
+      <div class="page-head__actions">
+        <button class="btn btn--primary" type="button">+ Новый проект</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <!-- Проект 1 -->
+      <article class="card">
+        <div class="card__head">
+          <h2 class="card__title"><a href="project.html">Сайт компании</a></h2>
+          <span class="badge badge--doing">В работе</span>
+        </div>
+        <div class="card__body">
+          <p class="muted small" style="margin-bottom:16px">Разработка корпоративного сайта с личным кабинетом и интеграцией с CRM.</p>
+          <div class="row small" style="margin-bottom:6px">
+            <span>Прогресс</span>
+            <span class="spacer"></span>
+            <span class="muted">42%</span>
+          </div>
+          <div class="progress" style="margin-bottom:16px">
+            <div class="progress__bar" style="width:42%"></div>
+          </div>
+          <div class="row">
+            <div class="row" style="gap:-4px">
+              <span class="avatar" title="Иван Петров">ИП</span>
+              <span class="avatar" title="Мария Соколова">МС</span>
+              <span class="avatar" title="Алексей Кузнецов">АК</span>
+            </div>
+            <span class="spacer"></span>
+            <a href="kanban.html" class="btn btn--sm">Открыть доску</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Проект 2 -->
+      <article class="card">
+        <div class="card__head">
+          <h2 class="card__title"><a href="project.html">Мобильное приложение</a></h2>
+          <span class="badge badge--todo">Бэклог</span>
+        </div>
+        <div class="card__body">
+          <p class="muted small" style="margin-bottom:16px">Создание MVP кроссплатформенного приложения для доставки еды.</p>
+          <div class="row small" style="margin-bottom:6px">
+            <span>Прогресс</span>
+            <span class="spacer"></span>
+            <span class="muted">10%</span>
+          </div>
+          <div class="progress" style="margin-bottom:16px">
+            <div class="progress__bar" style="width:10%"></div>
+          </div>
+          <div class="row">
+            <div class="row" style="gap:-4px">
+              <span class="avatar" title="Иван Петров">ИП</span>
+              <span class="avatar" title="Елена Смирнова">ЕС</span>
+            </div>
+            <span class="spacer"></span>
+            <a href="kanban.html" class="btn btn--sm">Открыть доску</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Проект 3 -->
+      <article class="card">
+        <div class="card__head">
+          <h2 class="card__title"><a href="project.html">Ребрендинг</a></h2>
+          <span class="badge badge--done">Завершен</span>
+        </div>
+        <div class="card__body">
+          <p class="muted small" style="margin-bottom:16px">Обновление логотипа, фирменных цветов и брендбука компании.</p>
+          <div class="row small" style="margin-bottom:6px">
+            <span>Прогресс</span>
+            <span class="spacer"></span>
+            <span class="muted">100%</span>
+          </div>
+          <div class="progress" style="margin-bottom:16px">
+            <div class="progress__bar progress__bar--done" style="width:100%"></div>
+          </div>
+          <div class="row">
+            <div class="row">
+              <span class="avatar" title="Мария Соколова">МС</span>
+            </div>
+            <span class="spacer"></span>
+            <a href="kanban.html" class="btn btn--sm">Открыть доску</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+</body>
+</html>

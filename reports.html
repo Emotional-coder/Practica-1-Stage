@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчёты | ProjectHub</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
+    <span class="spacer"></span>
+    <a class="user-chip" href="profile.html">
+      <span class="avatar">ИП</span><span>Иван Петров</span>
+    </a>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link" href="my-tasks.html">Мои задачи</a>
+      <a class="nav__link" href="projects.html">Проекты</a>
+      <a class="nav__link" href="kanban.html">Kanban-доска</a>
+      <a class="nav__link" href="tasks.html">Задачи</a>
+      <a class="nav__link" href="calendar.html">Календарь</a>
+      <a class="nav__link is-active" href="reports.html" aria-current="page">Отчёты</a>
+      <p class="nav__label">Администрирование</p>
+      <a class="nav__link" href="admin-users.html">Пользователи</a>
+      <a class="nav__link" href="admin-roles.html">Роли</a>
+      <a class="nav__link" href="admin-log.html">Журнал</a>
+      <p class="nav__label">Аккаунт</p>
+      <a class="nav__link" href="profile.html">Профиль</a>
+      <a class="nav__link" href="index.html">Выйти</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page-head">
+      <h1>Отчёты</h1>
+      <div class="page-head__actions">
+        <button class="btn">Экспорт в CSV</button>
+      </div>
+    </div>
+
+    <div class="stats" style="margin-bottom:24px">
+      <div class="stat">
+        <p class="stat__label">Общий прогресс</p>
+        <p class="stat__value">38%</p>
+      </div>
+      <div class="stat stat--danger">
+        <p class="stat__label">Просроченные задачи</p>
+        <p class="stat__value">4</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">Задач закрыто за месяц</p>
+        <p class="stat__value">28</p>
+      </div>
+      <div class="stat stat--success">
+        <p class="stat__label">Затрачено часов</p>
+        <p class="stat__value">142 ч</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card__head">
+          <h2 class="card__title">Прогресс по проектам</h2>
+        </div>
+        <div class="card__body" style="padding:0">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Проект</th>
+                  <th class="num">Задач</th>
+                  <th class="num">Готово</th>
+                  <th style="width:30%">Прогресс</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Сайт компании</td>
+                  <td class="num">24</td>
+                  <td class="num">10</td>
+                  <td>
+                    <div class="row">
+                      <div class="progress" style="flex:1"><div class="progress__bar" style="width:42%"></div></div>
+                      <span class="small muted">42%</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Мобильное приложение</td>
+                  <td class="num">50</td>
+                  <td class="num">5</td>
+                  <td>
+                    <div class="row">
+                      <div class="progress" style="flex:1"><div class="progress__bar" style="width:10%"></div></div>
+                      <span class="small muted">10%</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Ребрендинг</td>
+                  <td class="num">12</td>
+                  <td class="num">12</td>
+                  <td>
+                    <div class="row">
+                      <div class="progress" style="flex:1"><div class="progress__bar progress__bar--done" style="width:100%"></div></div>
+                      <span class="small muted">100%</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head">
+          <h2 class="card__title">Просроченные задачи</h2>
+        </div>
+        <div class="card__body" style="padding:0">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Задача</th>
+                  <th>Исполнитель</th>
+                  <th>Срок</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="task.html">Спроектировать схему БД</a></td>
+                  <td>И. Петров</td>
+                  <td class="badge--danger">14.12</td>
+                </tr>
+                <tr>
+                  <td><a href="task.html">Собрать требования</a></td>
+                  <td>М. Соколова</td>
+                  <td class="badge--danger">10.12</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

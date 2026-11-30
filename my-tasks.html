@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои задачи | ProjectHub</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
+    <form class="topbar__search" role="search">
+      <label class="sr-only" for="q">Поиск</label>
+      <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
+    </form>
+    <span class="spacer"></span>
+    <a class="user-chip" href="profile.html">
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
+      <span class="badge badge--muted">Руководитель</span>
+    </a>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link is-active" href="my-tasks.html" aria-current="page">Мои задачи</a>
+      <a class="nav__link" href="projects.html">Проекты</a>
+      <a class="nav__link" href="kanban.html">Kanban-доска</a>
+      <a class="nav__link" href="tasks.html">Задачи</a>
+      <a class="nav__link" href="calendar.html">Календарь</a>
+      <a class="nav__link" href="reports.html">Отчёты</a>
+      <p class="nav__label">Администрирование</p>
+      <a class="nav__link" href="admin-users.html">Пользователи</a>
+      <a class="nav__link" href="admin-roles.html">Роли</a>
+      <a class="nav__link" href="admin-log.html">Журнал</a>
+      <p class="nav__label">Аккаунт</p>
+      <a class="nav__link" href="profile.html">Профиль</a>
+      <a class="nav__link" href="index.html">Выйти</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page-head">
+      <h1>Мои задачи</h1>
+      <div class="page-head__actions">
+        <button class="btn btn--primary" type="button">+ Новая задача</button>
+      </div>
+    </div>
+
+    <div class="stats" style="margin-bottom:24px">
+      <div class="stat">
+        <p class="stat__label">Всего задач</p>
+        <p class="stat__value">12</p>
+      </div>
+      <div class="stat stat--danger">
+        <p class="stat__label">Просрочено</p>
+        <p class="stat__value">2</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">На сегодня</p>
+        <p class="stat__value">3</p>
+      </div>
+      <div class="stat stat--success">
+        <p class="stat__label">Выполнено за неделю</p>
+        <p class="stat__value">8</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card__head">
+        <h2 class="card__title">Активные задачи</h2>
+        <button class="btn btn--ghost btn--sm" type="button">Фильтры</button>
+      </div>
+      <div class="card__body" style="padding:0">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Задача</th>
+                <th scope="col">Проект</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Срок</th>
+                <th scope="col">Приоритет</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="task.html">Реализовать авторизацию на PHP</a></td>
+                <td>Сайт компании</td>
+                <td><span class="badge badge--doing">В работе</span></td>
+                <td><span class="badge badge--danger">Просрочено (14.12)</span></td>
+                <td><span class="badge badge--warning">Высокий</span></td>
+              </tr>
+              <tr>
+                <td><a href="task.html">Свёрстать главную страницу</a></td>
+                <td>Сайт компании</td>
+                <td><span class="badge badge--doing">В работе</span></td>
+                <td>18.12</td>
+                <td><span class="badge badge--warning">Высокий</span></td>
+              </tr>
+              <tr>
+                <td><a href="task.html">Согласовать структуру навигации</a></td>
+                <td>Сайт компании</td>
+                <td><span class="badge badge--review">На проверке</span></td>
+                <td>15.12</td>
+                <td><span class="badge badge--muted">Средний</span></td>
+              </tr>
+              <tr>
+                <td><a href="task.html">Составить смету проекта</a></td>
+                <td>Мобильное приложение</td>
+                <td><span class="badge badge--done">Готово</span></td>
+                <td>10.12</td>
+                <td><span class="badge badge--muted">Средний</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

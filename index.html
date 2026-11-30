@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход | ProjectHub</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<main class="auth">
+  <section class="auth__card card" aria-labelledby="login-title">
+    <div class="auth__brand"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</div>
+    <h1 id="login-title">Вход в систему</h1>
+    <p class="muted small">Управление проектами, задачами и сроками команды.</p>
+
+    <div class="field">
+  <label for="reg-password">Пароль</label>
+  <input class="input input--error" id="reg-password" type="password" aria-describedby="pw-err" aria-invalid="true">
+  <span class="error-text" id="pw-err">Пароль должен содержать не менее 8 символов</span>
+    </div>
+
+    <form action="my-tasks.html" method="get" novalidate>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input class="input" id="email" name="email" type="email"
+               value="ivan.petrov@example.com" autocomplete="username" required>
+        <span class="hint">Демо-аккаунт: ivan.petrov@example.com</span>
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input class="input" id="password" name="password" type="password"
+               value="demo1234" autocomplete="current-password" required>
+        <span class="hint">Демо-пароль: demo1234</span>
+      </div>
+
+      <div class="field">
+        <label class="check"><input type="checkbox" name="remember"> Запомнить меня</label>
+      </div>
+
+      <button class="btn btn--primary btn--block" type="submit">Войти</button>
+    </form>
+
+    <p class="auth__foot">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+  </section>
+</main>
+</body>
+</html>

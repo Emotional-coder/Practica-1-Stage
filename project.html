@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProjectHub</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="my-tasks.html">
+      <span class="brand__mark" aria-hidden="true">P</span> ProjectHub
+    </a>
+    <form class="topbar__search" role="search">
+      <label class="sr-only" for="q">Поиск</label>
+      <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
+    </form>
+    <span class="spacer"></span>
+    <a class="user-chip" href="profile.html">
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
+      <span class="badge badge--muted">Руководитель</span>
+    </a>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link" href="my-tasks.html">Мои задачи</a>
+      <a class="nav__link is-active" href="projects.html" aria-current="page">Проекты</a>
+      <a class="nav__link" href="kanban.html">Kanban-доска</a>
+      <a class="nav__link" href="tasks.html">Задачи</a>
+      <a class="nav__link" href="calendar.html">Календарь</a>
+      <a class="nav__link" href="reports.html">Отчёты</a>
+      <p class="nav__label">Администрирование</p>
+      <a class="nav__link" href="admin-users.html">Пользователи</a>
+      <a class="nav__link" href="admin-roles.html">Роли</a>
+      <a class="nav__link" href="admin-log.html">Журнал</a>
+      <p class="nav__label">Аккаунт</p>
+      <a class="nav__link" href="profile.html">Профиль</a>
+      <a class="nav__link" href="index.html">Выйти</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="main">
+    <p class="breadcrumbs"><a href="projects.html">Проекты</a> / Сайт компании</p>
+    <div class="page-head">
+      <div>
+        <h1>Сайт компании</h1>
+        <p class="row small" style="margin:0">
+          <span class="badge badge--doing">В работе</span>
+          <span class="muted">Создан 01.12.2025</span>
+        </p>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn">Настройки</button>
+        <a href="kanban.html" class="btn btn--primary">Перейти к задачам</a>
+      </div>
+    </div>
+
+    <div class="stats" style="margin-bottom:24px">
+      <div class="stat"><p class="stat__label">Всего задач</p><p class="stat__value">24</p></div>
+      <div class="stat"><p class="stat__label">Выполнено</p><p class="stat__value">10</p></div>
+      <div class="stat stat--danger"><p class="stat__label">Просрочено</p><p class="stat__value">2</p></div>
+      <div class="stat"><p class="stat__label">Участников</p><p class="stat__value">3</p></div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card__head">
+          <h2 class="card__title">Участники</h2>
+          <button class="btn btn--sm">+ Добавить</button>
+        </div>
+        <div class="card__body" style="padding:0">
+          <table class="table">
+            <thead>
+              <tr><th>Имя</th><th>Роль</th><th>Действия</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Иван Петров</td>
+                <td><span class="badge badge--muted">Руководитель</span></td>
+                <td><button class="btn btn--ghost btn--sm">Изменить</button></td>
+              </tr>
+              <tr>
+                <td>Мария Соколова</td>
+                <td><span class="badge">Участник</span></td>
+                <td><button class="btn btn--ghost btn--sm">Изменить</button></td>
+              </tr>
+              <tr>
+                <td>Алексей Кузнецов</td>
+                <td><span class="badge">Участник</span></td>
+                <td><button class="btn btn--ghost btn--sm">Изменить</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="card">
+        <div class="card__head"><h2 class="card__title">Описание</h2></div>
+        <div class="card__body">
+          <p>Разработка корпоративного сайта с личным кабинетом и интеграцией с CRM.</p>
+          <div class="progress" style="margin-top:16px">
+            <div class="progress__bar" style="width:42%"></div>
+          </div>
+          <p class="small muted" style="text-align:right; margin-top:8px">42% выполнено</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
