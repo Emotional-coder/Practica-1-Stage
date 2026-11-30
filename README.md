@@ -10,14 +10,14 @@
 - drag-and-drop отсутствует
 
  Скриншоты интерфейса (1 этап):
- ПК версия
+ ПК версия:
 
 
-Вход:     ![Вход](screenshots/index_html.png)
+Вход:  ![Вход](screenshots/index_html.png)
 
-Регистрация:     ![Регистрация](screenshots/register_html.png)
+Регистрация:   ![Регистрация](screenshots/register_html.png)
 
-Мои задачи:    ![Мои задачи](screenshots/my-tasks_html.png)
+Мои задачи:  ![Мои задачи](screenshots/my-tasks_html.png)
 
 Проекты: ![Проекты](screenshots/projects_html.png)
 
