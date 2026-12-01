@@ -46,82 +46,88 @@
   <main class="main" id="main">
     <div class="page-head">
       <h1>Все задачи</h1>
-      <button class="btn btn--primary">+ Новая задача</button>
+      <button class="btn btn--primary" type="button">+ Новая задача</button>
     </div>
 
-    <form class="filters">
+    <form class="filters" method="get" action="tasks.html">
       <div class="filters__row">
         <div class="filters__item">
-          <label class="label">Поиск</label>
-          <input class="input" placeholder="Название задачи...">
+          <label class="label" for="f-search">Поиск</label>
+          <input class="input" id="f-search" name="search" type="search" placeholder="Название задачи...">
         </div>
         <div class="filters__item">
-          <label class="label">Проект</label>
-          <select class="select">
-            <option>Все проекты</option>
-            <option>Сайт компании</option>
+          <label class="label" for="f-project">Проект</label>
+          <select class="select" id="f-project" name="project">
+            <option value="">Все проекты</option>
+            <option value="1">Сайт компании</option>
+            <option value="2">Мобильное приложение</option>
           </select>
         </div>
         <div class="filters__item">
-          <label class="label">Статус</label>
-          <select class="select">
-            <option>Любой</option>
-            <option>В работе</option>
+          <label class="label" for="f-status">Статус</label>
+          <select class="select" id="f-status" name="status">
+            <option value="">Любой</option>
+            <option value="todo">Бэклог</option>
+            <option value="doing">В работе</option>
+            <option value="review">На проверке</option>
+            <option value="done">Готово</option>
           </select>
         </div>
         <span class="spacer"></span>
-        <button class="btn btn--sm">Найти</button>
+        <button class="btn btn--sm" type="submit">Найти</button>
       </div>
     </form>
 
     <section class="card">
       <div class="card__body" style="padding:0">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Задача</th>
-              <th>Проект</th>
-              <th>Исполнитель</th>
-              <th>Срок</th>
-              <th>Статус</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>142</td>
-              <td><a href="task.html">Реализовать авторизацию</a></td>
-              <td>Сайт компании</td>
-              <td><span class="avatar">МС</span> М. Соколова</td>
-              <td>19.12</td>
-              <td><span class="badge badge--doing">В работе</span></td>
-            </tr>
-            <tr>
-              <td>138</td>
-              <td><a href="task.html">Спроектировать схему БД</a></td>
-              <td>Сайт компании</td>
-              <td><span class="avatar">ИП</span> И. Петров</td>
-              <td class="badge--danger">14.12</td>
-              <td><span class="badge badge--doing">В работе</span></td>
-            </tr>
-            <tr>
-              <td>147</td>
-              <td><a href="task.html">Личный кабинет</a></td>
-              <td>Сайт компании</td>
-              <td>—</td>
-              <td>25.12</td>
-              <td><span class="badge badge--todo">Бэклог</span></td>
-            </tr>
-            <tr>
-              <td>151</td>
-              <td><a href="task.html">Разграничение прав</a></td>
-              <td>Сайт компании</td>
-              <td>—</td>
-              <td>28.12</td>
-              <td><span class="badge badge--todo">Бэклог</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Задача</th>
+                <th scope="col">Проект</th>
+                <th scope="col">Исполнитель</th>
+                <th scope="col">Срок</th>
+                <th scope="col">Статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>142</td>
+                <td><a href="task.html">Реализовать авторизацию</a></td>
+                <td>Сайт компании</td>
+                <td><span class="avatar" title="Мария Соколова">МС</span> М. Соколова</td>
+                <td>19.12</td>
+                <td><span class="badge badge--doing">В работе</span></td>
+              </tr>
+              <tr>
+                <td>138</td>
+                <td><a href="task.html">Спроектировать схему БД</a></td>
+                <td>Сайт компании</td>
+                <td><span class="avatar" title="Иван Петров">ИП</span> И. Петров</td>
+                <td><span class="badge badge--danger">Просрочено (14.12)</span></td>
+                <td><span class="badge badge--doing">В работе</span></td>
+              </tr>
+              <tr>
+                <td>147</td>
+                <td><a href="task.html">Личный кабинет</a></td>
+                <td>Сайт компании</td>
+                <td>—</td>
+                <td>25.12</td>
+                <td><span class="badge badge--todo">Бэклог</span></td>
+              </tr>
+              <tr>
+                <td>151</td>
+                <td><a href="task.html">Разграничение прав</a></td>
+                <td>Сайт компании</td>
+                <td>—</td>
+                <td>28.12</td>
+                <td><span class="badge badge--todo">Бэклог</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>

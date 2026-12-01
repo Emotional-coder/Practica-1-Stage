@@ -3,26 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Название страницы | ProjectHub</title>
+  <title>Мой профиль | ProjectHub</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
 <div class="app">
-
   <header class="topbar">
     <a class="brand" href="my-tasks.html">
       <span class="brand__mark" aria-hidden="true">P</span> ProjectHub
     </a>
     <form class="topbar__search" role="search">
-      <label class="sr-only" for="q">Поиск по задачам и проектам</label>
+      <label class="sr-only" for="q">Поиск</label>
       <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
     </form>
     <span class="spacer"></span>
     <a class="user-chip" href="profile.html">
-      <span class="avatar" aria-hidden="true">ИП</span>
-      <span>Иван Петров</span>
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
       <span class="badge badge--muted">Руководитель</span>
     </a>
   </header>
@@ -35,42 +33,66 @@
       <a class="nav__link" href="tasks.html">Задачи</a>
       <a class="nav__link" href="calendar.html">Календарь</a>
       <a class="nav__link" href="reports.html">Отчёты</a>
-
       <p class="nav__label">Администрирование</p>
       <a class="nav__link" href="admin-users.html">Пользователи</a>
       <a class="nav__link" href="admin-roles.html">Роли</a>
       <a class="nav__link" href="admin-log.html">Журнал</a>
-
       <p class="nav__label">Аккаунт</p>
-      <a class="nav__link" href="profile.html">Профиль</a>
+      <a class="nav__link is-active" href="profile.html" aria-current="page">Профиль</a>
       <a class="nav__link" href="index.html">Выйти</a>
     </nav>
   </aside>
 
   <main class="main" id="main">
-    <div class="page-head"><h1>Мой профиль</h1></div>
-<div class="grid-2">
-  <section class="card">
-    <div class="card__head"><h2 class="card__title">Личные данные</h2></div>
-    <div class="card__body">
-      <div class="field"><label>Имя</label><input class="input" value="Иван Петров"></div>
-      <div class="field"><label>E-mail</label><input class="input" value="ivan@example.com"></div>
-      <div class="field"><label>Роль</label><input class="input" value="Руководитель проекта" disabled></div>
-      <button class="btn btn--primary">Сохранить</button>
+    <div class="page-head">
+      <h1>Мой профиль</h1>
     </div>
-  </section>
-  <section class="card">
-    <div class="card__head"><h2 class="card__title">Смена пароля</h2></div>
-    <div class="card__body">
-      <div class="field"><label>Текущий пароль</label><input class="input" type="password"></div>
-      <div class="field"><label>Новый пароль</label><input class="input" type="password"></div>
-      <button class="btn">Обновить пароль</button>
-    </div>
-  </section>
-</div>
-  </main>
 
+    <div class="grid-2">
+      <section class="card">
+        <div class="card__head">
+          <h2 class="card__title">Личные данные</h2>
+        </div>
+        <div class="card__body">
+          <div class="field">
+            <label for="prof-name">Имя и фамилия</label>
+            <input class="input" id="prof-name" type="text" value="Иван Петров">
+          </div>
+          <div class="field">
+            <label for="prof-email">E-mail</label>
+            <input class="input" id="prof-email" type="email" value="ivan.petrov@example.com">
+          </div>
+          <div class="field">
+            <label for="prof-role">Роль в системе</label>
+            <input class="input" id="prof-role" type="text" value="Руководитель проекта" disabled>
+            <span class="hint">Роль может изменить только администратор.</span>
+          </div>
+          <button class="btn btn--primary" type="button">Сохранить изменения</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head">
+          <h2 class="card__title">Смена пароля</h2>
+        </div>
+        <div class="card__body">
+          <div class="field">
+            <label for="prof-old-pass">Текущий пароль</label>
+            <input class="input" id="prof-old-pass" type="password" placeholder="Введите текущий пароль">
+          </div>
+          <div class="field">
+            <label for="prof-new-pass">Новый пароль</label>
+            <input class="input" id="prof-new-pass" type="password" placeholder="Минимум 8 символов">
+          </div>
+          <div class="field">
+            <label for="prof-confirm-pass">Повторите новый пароль</label>
+            <input class="input" id="prof-confirm-pass" type="password" placeholder="Повторите пароль">
+          </div>
+          <button class="btn" type="button">Обновить пароль</button>
+        </div>
+      </section>
+    </div>
+  </main>
 </div>
 </body>
 </html>
-
