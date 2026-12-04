@@ -1,5 +1,5 @@
-Система управления проектами - ProjectHub
-Этап 1 — вёрстка 
+## Система управления проектами - ProjectHub
+### Этап 1 — вёрстка 
 Статические страницы без PHP и JavaScript.
 
 Запуск:
@@ -46,7 +46,7 @@ Kanban-доска (телефон, 2):   <img width="1150" height="907" alt="kan
 
 
 
-Этап 2. Бэкенд (PHP и MySQL) и REST API
+##  Этап 2. Бэкенд (PHP и MySQL) и REST API
 
 На данном этапе реализован сервер на PHP и база данных MySQL. 
 API работает независимо от фронтенда и возвращает данные в формате JSON.
@@ -88,34 +88,50 @@ MySQL 8.0
 ### 1. Аутентификация
 | Метод | Эндпоинт | Описание | Тело запроса (JSON) |
 | :--- | :--- | :--- | :--- |
-| **POST** | `/api/register.php` | Регистрация | `{"name": "Имя", "email": "mail@test.ru", "password": "123"}` |
-| **POST** | `/api/login.php` | Вход в систему | `{"email": "mail@test.ru", "password": "123"}` |
-| **POST** | `/api/logout.php` | Выход | — |
-| **GET** | `/api/me.php` | Проверка текущей сессии | — |
+| POST | `/api/register.php` | Регистрация | `{"name": "Имя", "email": "mail@test.ru", "password": "123"}` |
+| POST | `/api/login.php` | Вход в систему | `{"email": "mail@test.ru", "password": "123"}` |
+| POST | `/api/logout.php` | Выход | — |
+| GET | `/api/me.php` | Проверка текущей сессии | — |
 
 ### 2. Проекты
 | Метод | Эндпоинт | Описание | Тело запроса (JSON) |
 | :--- | :--- | :--- | :--- |
-| **GET** | `/api/projects.php` | Список доступных проектов | — |
-| **POST** | `/api/projects.php` | Создать проект | `{"name": "Название", "description": "Описание"}` |
+| GET | `/api/projects.php` | Список доступных проектов | — |
+| POST | `/api/projects.php` | Создать проект | `{"name": "Название", "description": "Описание"}` |
 
 ### 3. Задачи
 | Метод | Эндпоинт | Описание | Тело запроса (JSON) |
 | :--- | :--- | :--- | :--- |
-| **GET** | `/api/tasks.php?project_id=1` | Задачи проекта | — |
-| **POST** | `/api/tasks.php` | Создать задачу | `{"project_id": 1, "title": "Задача", "priority": "high"}` |
-| **POST** | `/api/move_task.php` | Переместить (Kanban) | `{"task_id": 1, "status_id": 2, "position": 1}` |
+| GET | `/api/tasks.php?project_id=1` | Задачи проекта | — |
+| POST | `/api/tasks.php` | Создать задачу | `{"project_id": 1, "title": "Задача", "priority": "high"}` |
+| POST | `/api/move_task.php` | Переместить (Kanban) | `{"task_id": 1, "status_id": 2, "position": 1}` |
 
 ### 4. Зависимости
 | Метод | Эндпоинт | Описание | Тело запроса (JSON) |
 | :--- | :--- | :--- | :--- |
-| **POST** | `/api/add_dependency.php` | Добавить связь А -> Б | `{"task_id": 2, "depends_on_id": 1}` |
+| POST | `/api/add_dependency.php` | Добавить связь А -> Б | `{"task_id": 2, "depends_on_id": 1}` |
 
 ### 5. Чек-листы и Комментарии
 | Метод | Эндпоинт | Описание | Тело запроса (JSON) |
 | :--- | :--- | :--- | :--- |
-| **GET** | `/api/comments.php?task_id=1` | Комментарии к задаче | — |
-| **POST** | `/api/comments.php` | Добавить комментарий | `{"task_id": 1, "body": "Текст"}` |
-| **GET** | `/api/checklists.php?task_id=1`| Пункты чек-листа | — |
-| **POST** | `/api/checklists.php` | Добавить пункт | `{"task_id": 1, "text": "Пункт"}` |
-| **PATCH**| `/api/checklists.php` | Отметить выполненным | `{"id": 1, "is_done": true}` |
+| GET | `/api/comments.php?task_id=1` | Комментарии к задаче | — |
+| POST | `/api/comments.php` | Добавить комментарий | `{"task_id": 1, "body": "Текст"}` |
+| GET | `/api/checklists.php?task_id=1`| Пункты чек-листа | — |
+| POST | `/api/checklists.php` | Добавить пункт | `{"task_id": 1, "text": "Пункт"}` |
+| PATCH| `/api/checklists.php` | Отметить выполненным | `{"id": 1, "is_done": true}` |
+
+Скриншоты из Postman/Thunder Client (VSC)
+
+Код 200 - успешный логин: <img width="435" height="361" alt="200" src="https://github.com/user-attachments/assets/a9bfbeef-d375-43b6-aefb-0f0e2985758a" />
+
+
+Код 201 - создание задачи:<img width="1156" height="376" alt="201(task)" src="https://github.com/user-attachments/assets/8658c1b7-7ec1-4f15-b15d-4f201a2ae7c7" />
+
+
+Код 201 - зависимость:<img width="1104" height="357" alt="201(зависимость)" src="https://github.com/user-attachments/assets/b9482f38-3091-435e-bca5-7506aa5630e9" />
+
+
+Код 409 - ошибка цикла:<img width="1224" height="359" alt="309" src="https://github.com/user-attachments/assets/fd9eeff9-e55e-4688-ab18-5d1d61f075c3" />
+
+
+Код 400 - блокировка завершения:<img width="1304" height="306" alt="400" src="https://github.com/user-attachments/assets/c1c711ef-9582-4a0d-8f64-0f5f1f68440f" />
