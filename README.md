@@ -161,9 +161,14 @@ SortableJS
 6. Модальное окно: По клику на название задачи открывается модальное окно с возможностью просмотра и редактирования описания и приоритета.
 7. Состояния интерфейса: При загрузке данных отображаются состояния загрузки, а также обрабатываются пустые списки.
 
-Демонстрация работы
+Скриншоты результата работы 3-го этапа
 
-Drag-and-Drop: [скриншот перетаскивания карточки]
-Фильтрация: [скриншот, где выбран конкретный исполнитель и отфильтрована доска]
-Блокировка: [скриншот с alert-окном "Нельзя завершить задачу"]
-Модальное окно: [скриншот открытой карточки задачи]
+
+Drag-and-Drop: <img width="1670" height="766" alt="Kanban-switch" src="https://github.com/user-attachments/assets/af40fe01-be16-4c9f-87c0-2285b70c9441" />
+
+Фильтрация: <img width="717" height="345" alt="Kanban-filter" src="https://github.com/user-attachments/assets/fc779e23-acd0-4d46-9dcb-a21d70486057" />
+
+Блокировка: <img width="1670" height="736" alt="Kanban-alert" src="https://github.com/user-attachments/assets/4d575972-c61b-41b7-ab0d-e296357480b7" />
+
+Модальное окно: <img width="595" height="434" alt="Module-window" src="https://github.com/user-attachments/assets/2cc36f78-4181-4744-ad59-d50814055474" />
+
