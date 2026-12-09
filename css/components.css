@@ -216,3 +216,18 @@
 @media (min-width: 641px) { 
     .cal-mobile-list { display: none; } 
 }
+/*Модальное окно*/
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5); display: none; z-index: 100;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.is-open { display: flex; }
+.modal {
+  background: var(--c-surface); border-radius: var(--r-lg);
+  width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--sh-md); display: flex; flex-direction: column;
+}
+.modal__head { padding: 16px 24px; border-bottom: 1px solid var(--c-border); display: flex; justify-content: space-between; align-items: center; }
+.modal__body { padding: 24px; }
+.modal__foot { padding: 16px 24px; border-top: 1px solid var(--c-border); display: flex; justify-content: flex-end; gap: 12px; }

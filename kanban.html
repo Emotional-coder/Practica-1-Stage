@@ -44,30 +44,34 @@
 
   <main class="main" id="main">
 
-    <div class="page-head">
+        <div class="page-head">
       <div>
         <p class="breadcrumbs">
           <a href="projects.html">Проекты</a> / <a href="project.html">Сайт компании</a> / Kanban
         </p>
         <h1>Kanban-доска</h1>
-        <p class="muted small" style="margin:0">Проект «Сайт компании» · 12 задач · прогресс 42%</p>
+        <p class="muted small" style="margin:0">Проект «Сайт компании»</p>
       </div>
       <div class="page-head__actions">
         <button class="btn" type="button">Настройки колонок</button>
         <button class="btn btn--primary" type="button">+ Новая задача</button>
       </div>
+    </div> 
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card__body" style="display: flex; align-items: center; gap: 16px;">
+        <span class="small" style="font-weight: 600; white-space: nowrap;">Прогресс проекта:</span>
+        <div class="progress" style="flex: 1;">
+          <div class="progress__bar" id="project-progress-bar" style="width: 0%;"></div>
+        </div>
+        <span class="small muted" id="project-progress-text" style="white-space: nowrap;">0%</span>
+      </div>
     </div>
-
     <form class="filters" method="get" action="kanban.html">
       <div class="filters__row">
         <div class="filters__item">
           <label class="label" for="f-assignee">Исполнитель</label>
           <select class="select" id="f-assignee" name="assignee">
-            <option value="">Все</option>
-            <option>Иван Петров</option>
-            <option>Мария Соколова</option>
-            <option>Алексей Кузнецов</option>
-            <option value="none">Без исполнителя</option>
+          <option value="">Все</option>
           </select>
         </div>
         <div class="filters__item">
@@ -95,197 +99,8 @@
       </div>
     </form>
 
-    <div class="board-wrap">
-      <section class="board" aria-label="Kanban-доска проекта «Сайт компании»">
-
-        <!--Колонка 1-->
-        <section class="col" aria-labelledby="col-backlog">
-          <header class="col__head">
-            <h2 class="col__title" id="col-backlog">Бэклог</h2>
-            <span class="col__count">4</span>
-            <button class="btn btn--ghost btn--sm" type="button" aria-label="Добавить задачу в Бэклог">+</button>
-          </header>
-          <div class="col__body">
-
-            <article class="task-card task-card--overdue" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--warning">Высокий</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Спроектировать схему базы данных</a></h3>
-              <p class="task-card__meta">
-                <span>до 14.12</span><span>чек-лист 3/5</span><span>2 комментария</span>
-              </p>
-              <div class="task-card__foot">
-                <span class="avatar" title="Иван Петров">ИП</span>
-                <span class="badge badge--danger">Просрочено</span>
-              </div>
-            </article>
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--muted">Низкий</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Подготовить тексты для страницы «О нас»</a></h3>
-              <p class="task-card__meta"><span>без срока</span><span>чек-лист 0/3</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Мария Соколова">МС</span></div>
-            </article>
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--muted">Средний</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Собрать требования к личному кабинету</a></h3>
-              <p class="task-card__meta"><span>до 20.12</span><span>1 комментарий</span></p>
-              <div class="task-card__foot"><span class="badge badge--muted">Без исполнителя</span></div>
-            </article>
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--muted">Низкий</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Проверить орфографию в разделе «Услуги»</a></h3>
-              <p class="task-card__meta"><span>до 22.12</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Алексей Кузнецов">АК</span></div>
-            </article>
-
-          </div>
-          <footer class="col__foot">
-            <button class="btn btn--ghost btn--block btn--sm" type="button">+ Добавить задачу</button>
-          </footer>
-        </section>
-
-        <!--Колонка 2-->
-        <section class="col" aria-labelledby="col-doing">
-          <header class="col__head">
-            <h2 class="col__title" id="col-doing">В работе</h2>
-            <span class="col__count">3</span>
-            <button class="btn btn--ghost btn--sm" type="button" aria-label="Добавить задачу в В работе">+</button>
-          </header>
-          <div class="col__body">
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--warning">Высокий</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Свёрстать главную страницу</a></h3>
-              <p class="task-card__meta"><span>до 18.12</span><span>чек-лист 4/6</span><span>3 комментария</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Иван Петров">ИП</span></div>
-            </article>
-
-            <article class="task-card task-card--blocked" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--warning">Высокий</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Реализовать авторизацию на PHP</a></h3>
-              <p class="task-card__meta"><span>до 19.12</span><span>1 комментарий</span></p>
-              <div class="task-card__foot">
-                <span class="avatar" title="Мария Соколова">МС</span>
-                <span class="badge badge--blocked">Заблокирована</span>
-              </div>
-            </article>
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--muted">Средний</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Настроить локальное окружение</a></h3>
-              <p class="task-card__meta"><span>до 16.12</span><span>чек-лист 2/2</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Алексей Кузнецов">АК</span></div>
-            </article>
-
-          </div>
-          <footer class="col__foot">
-            <button class="btn btn--ghost btn--block btn--sm" type="button">+ Добавить задачу</button>
-          </footer>
-        </section>
-
-        <!--Колонка 3-->
-        <section class="col" aria-labelledby="col-review">
-          <header class="col__head">
-            <h2 class="col__title" id="col-review">На проверке</h2>
-            <span class="col__count">2</span>
-            <button class="btn btn--ghost btn--sm" type="button" aria-label="Добавить задачу в На проверке">+</button>
-          </header>
-          <div class="col__body">
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--muted">Средний</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Согласовать структуру навигации</a></h3>
-              <p class="task-card__meta"><span>до 15.12</span><span>4 комментария</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Мария Соколова">МС</span></div>
-            </article>
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--muted">Низкий</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Подобрать цветовую схему</a></h3>
-              <p class="task-card__meta"><span>до 15.12</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Иван Петров">ИП</span></div>
-            </article>
-
-          </div>
-          <footer class="col__foot">
-            <button class="btn btn--ghost btn--block btn--sm" type="button">+ Добавить задачу</button>
-          </footer>
-        </section>
-
-        <!--Колонка 4-->
-        <section class="col" aria-labelledby="col-done">
-          <header class="col__head">
-            <h2 class="col__title" id="col-done">Готово</h2>
-            <span class="col__count">3</span>
-            <button class="btn btn--ghost btn--sm" type="button" aria-label="Добавить задачу в Готово">+</button>
-          </header>
-          <div class="col__body">
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--done">Готово</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Провести встречу с заказчиком</a></h3>
-              <p class="task-card__meta"><span>12.12</span><span>чек-лист 3/3</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Иван Петров">ИП</span></div>
-            </article>
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--done">Готово</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Составить смету проекта</a></h3>
-              <p class="task-card__meta"><span>10.12</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Алексей Кузнецов">АК</span></div>
-            </article>
-
-            <article class="task-card" tabindex="0">
-              <div class="task-card__top">
-                <span class="badge badge--done">Готово</span>
-                <span class="task-card__grip" aria-hidden="true">⠿</span>
-              </div>
-              <h3 class="task-card__title"><a href="task.html">Зарегистрировать домен</a></h3>
-              <p class="task-card__meta"><span>08.12</span></p>
-              <div class="task-card__foot"><span class="avatar" title="Мария Соколова">МС</span></div>
-            </article>
-
-          </div>
-          <footer class="col__foot">
-            <button class="btn btn--ghost btn--block btn--sm" type="button">+ Добавить задачу</button>
-          </footer>
-        </section>
-
+        <div class="board-wrap">
+      <section class="board" id="kanban-board" aria-label="Kanban-доска">
       </section>
     </div>
 
@@ -301,5 +116,38 @@
 
   </main>
 </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/kanban.js"></script>
+
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal">
+      <div class="modal__head">
+        <h2 class="modal__title" id="modal-title">Название задачи</h2>
+        <button class="btn btn--ghost btn--sm" id="modal-close">✕</button>
+      </div>
+      <div class="modal__body">
+        <p class="muted small" style="margin-bottom: 16px;">ID задачи: <span id="modal-task-id"></span></p>
+        <div class="field">
+          <label class="label" for="modal-desc">Описание</label>
+          <textarea class="textarea" id="modal-desc"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="modal-priority">Приоритет</label>
+          <select class="select" id="modal-priority">
+            <option value="low">Низкий</option>
+            <option value="medium">Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button class="btn" id="modal-cancel">Отмена</button>
+        <button class="btn btn--primary" id="modal-save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+</body>
 </body>
 </html>
