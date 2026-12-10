@@ -170,5 +170,7 @@ Drag-and-Drop: <img width="1670" height="766" alt="Kanban-switch" src="https://g
 
 Блокировка: <img width="1670" height="736" alt="Kanban-alert" src="https://github.com/user-attachments/assets/4d575972-c61b-41b7-ab0d-e296357480b7" />
 
-Модальное окно: <img width="595" height="434" alt="Module-window" src="https://github.com/user-attachments/assets/2cc36f78-4181-4744-ad59-d50814055474" />
+Модальное окно: <img width="614" height="750" alt="Снимок экрана 2026-12-10 125125" src="https://github.com/user-attachments/assets/cc7b6569-10bc-4716-a94d-d8024647a4a2" />
+
+Изменение приоритета: <img width="408" height="121" alt="Снимок экрана 2026-12-10 125558" src="https://github.com/user-attachments/assets/dd0e121d-b1d6-4e42-86c4-b307992cd90f" />
 
