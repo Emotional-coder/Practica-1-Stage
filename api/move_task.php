@@ -25,36 +25,27 @@ if ($taskId === 0 || $newStatusId === 0) {
 try {
     $pdo->beginTransaction();
 
-    //Получаем текущую задачу и проверяем права
-    $stmt = $pdo->prepare("
-        SELECT t.project_id, t.status_id, s.is_final 
-        FROM tasks t 
-        JOIN statuses s ON t.status_id = s.id 
-        WHERE t.id = ?
-    ");
+    $stmt = $pdo->prepare("SELECT project_id, status_id FROM tasks WHERE id = ?");
     $stmt->execute([$taskId]);
     $task = $stmt->fetch();
 
-    if (!$task) {
-        throw new Exception('Задача не найдена');
-    }
+    if (!$task) throw new Exception('Задача не найдена');
 
-    //Проверка, что пользователь в проекте
     $stmt = $pdo->prepare("SELECT 1 FROM project_members WHERE project_id = ? AND user_id = ?");
     $stmt->execute([$task['project_id'], $userId]);
-    if (!$stmt->fetch()) {
-        throw new Exception('Нет прав на изменение этой задачи');
-    }
+    if (!$stmt->fetch()) throw new Exception('Нет прав на изменение этой задачи');
 
-    $stmt = $pdo->prepare("SELECT is_final FROM statuses WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT project_id, is_final FROM statuses WHERE id = ?");
     $stmt->execute([$newStatusId]);
     $newStatus = $stmt->fetch();
 
-    if ($newStatus && $newStatus['is_final']) {
-        //Если пытаемся перевести в "Готово", проверяем, все ли предшественники выполнены
+    if (!$newStatus || $newStatus['project_id'] !== $task['project_id']) {
+        throw new Exception('Выбранная колонка принадлежит другому проекту');
+    }
+
+    if ($newStatus['is_final']) {
         $stmt = $pdo->prepare("
-            SELECT t.title, s.is_final 
-            FROM task_dependencies td
+            SELECT t.title FROM task_dependencies td
             JOIN tasks t ON td.depends_on_task_id = t.id
             JOIN statuses s ON t.status_id = s.id
             WHERE td.task_id = ? AND s.is_final = 0
@@ -67,11 +58,9 @@ try {
         }
     }
 
-    //Обновляем задачу
     $stmt = $pdo->prepare("UPDATE tasks SET status_id = ?, position = ? WHERE id = ?");
     $stmt->execute([$newStatusId, $newPosition, $taskId]);
 
-    //Записываем в историю
     $stmt = $pdo->prepare("INSERT INTO task_history (task_id, user_id, action) VALUES (?, ?, 'Переместил задачу')");
     $stmt->execute([$taskId, $userId]);
 

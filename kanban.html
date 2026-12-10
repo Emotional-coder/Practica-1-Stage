@@ -10,7 +10,6 @@
 </head>
 <body>
 <div class="app">
-
   <header class="topbar">
     <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
     <form class="topbar__search" role="search">
@@ -38,13 +37,12 @@
       <a class="nav__link" href="admin-log.html">Журнал</a>
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link" href="profile.html">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
   <main class="main" id="main">
-
-        <div class="page-head">
+    <div class="page-head">
       <div>
         <p class="breadcrumbs">
           <a href="projects.html">Проекты</a> / <a href="project.html">Сайт компании</a> / Kanban
@@ -54,9 +52,10 @@
       </div>
       <div class="page-head__actions">
         <button class="btn" type="button">Настройки колонок</button>
-        <button class="btn btn--primary" type="button">+ Новая задача</button>
+        <button class="btn btn--primary" type="button" id="btn-open-create-task">+ Новая задача</button>
       </div>
-    </div> 
+    </div>
+
     <div class="card" style="margin-bottom: 24px;">
       <div class="card__body" style="display: flex; align-items: center; gap: 16px;">
         <span class="small" style="font-weight: 600; white-space: nowrap;">Прогресс проекта:</span>
@@ -66,88 +65,132 @@
         <span class="small muted" id="project-progress-text" style="white-space: nowrap;">0%</span>
       </div>
     </div>
-    <form class="filters" method="get" action="kanban.html">
+
+    <form class="filters" method="get" action="kanban.html" onsubmit="return false;">
       <div class="filters__row">
         <div class="filters__item">
           <label class="label" for="f-assignee">Исполнитель</label>
           <select class="select" id="f-assignee" name="assignee">
-          <option value="">Все</option>
+            <option value="">Все</option>
           </select>
         </div>
         <div class="filters__item">
           <label class="label" for="f-priority">Приоритет</label>
           <select class="select" id="f-priority" name="priority">
             <option value="">Любой</option>
-            <option>Высокий</option>
-            <option>Средний</option>
-            <option>Низкий</option>
+            <option value="high">Высокий</option>
+            <option value="medium">Средний</option>
+            <option value="low">Низкий</option>
           </select>
         </div>
         <div class="filters__item">
           <label class="label" for="f-due">Срок</label>
           <select class="select" id="f-due" name="due">
             <option value="">Любой</option>
-            <option>Просроченные</option>
-            <option>На этой неделе</option>
-            <option>Без срока</option>
+            <option value="overdue">Просроченные</option>
           </select>
         </div>
-        <label class="check"><input type="checkbox" name="mine" checked> Только мои</label>
-        <span class="spacer"></span>
-        <button class="btn btn--ghost btn--sm" type="reset">Сбросить</button>
-        <button class="btn btn--sm" type="submit">Применить</button>
       </div>
     </form>
 
-        <div class="board-wrap">
-      <section class="board" id="kanban-board" aria-label="Kanban-доска">
-      </section>
+    <div class="board-wrap">
+      <section class="board" id="kanban-board" aria-label="Kanban-доска"></section>
     </div>
-
-    <!-- Пример состояния «пусто» — показать на защите, затем скрыть -->
-    <!--
-    <div class="state">
-      <span class="state__icon" aria-hidden="true">🗂</span>
-      <p class="state__title">Задач нет</p>
-      <p>По выбранным фильтрам ничего не найдено. Сбросьте фильтры или создайте задачу.</p>
-      <button class="btn btn--primary btn--sm" type="button">+ Новая задача</button>
-    </div>
-    -->
-
   </main>
 </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
-  <script src="js/mock-data.js"></script>
-  <script src="js/kanban.js"></script>
+<div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;"></div>
 
-  <div class="modal-overlay" id="task-modal">
-    <div class="modal">
-      <div class="modal__head">
-        <h2 class="modal__title" id="modal-title">Название задачи</h2>
-        <button class="btn btn--ghost btn--sm" id="modal-close">✕</button>
+<div class="modal-overlay" id="task-modal">
+  <div class="modal">
+    <div class="modal__head">
+      <h2 class="modal__title" id="modal-title">Название задачи</h2>
+      <button class="btn btn--ghost btn--sm" id="modal-close">✕</button>
+    </div>
+    <div class="modal__body">
+      <p class="muted small" style="margin-bottom: 16px;">ID задачи: <span id="modal-task-id"></span></p>
+      <div class="field">
+        <label class="label" for="modal-desc">Описание</label>
+        <textarea class="textarea" id="modal-desc"></textarea>
       </div>
-      <div class="modal__body">
-        <p class="muted small" style="margin-bottom: 16px;">ID задачи: <span id="modal-task-id"></span></p>
-        <div class="field">
-          <label class="label" for="modal-desc">Описание</label>
-          <textarea class="textarea" id="modal-desc"></textarea>
+      <div class="field">
+        <label class="label" for="modal-priority">Приоритет</label>
+        <select class="select" id="modal-priority">
+          <option value="low">Низкий</option>
+          <option value="medium">Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label">Чек-лист</label>
+        <div class="checklist" style="margin-bottom: 8px;">
+          <label class="check"><input type="checkbox" checked> Создать таблицу</label>
+          <label class="check"><input type="checkbox"> Написать API</label>
         </div>
-        <div class="field">
-          <label class="label" for="modal-priority">Приоритет</label>
-          <select class="select" id="modal-priority">
-            <option value="low">Низкий</option>
-            <option value="medium">Средний</option>
-            <option value="high">Высокий</option>
-          </select>
+        <input class="input" type="text" placeholder="Добавить пункт..." style="font-size: 13px;">
+      </div>
+
+      <div class="field">
+        <label class="label">Комментарии (2)</label>
+        <div style="background: var(--c-surface-2); padding: 10px; border-radius: 6px; margin-bottom: 8px; font-size: 13px;">
+          <strong>Мария:</strong> Привет! Я взяла эту задачу в работу.
         </div>
+        <textarea class="textarea" placeholder="Написать комментарий..." style="min-height: 60px; font-size: 13px;"></textarea>
       </div>
-      <div class="modal__foot">
-        <button class="btn" id="modal-cancel">Отмена</button>
-        <button class="btn btn--primary" id="modal-save">Сохранить</button>
-      </div>
+
+    </div>
+    <div class="modal__foot">
+      <button class="btn" id="modal-cancel">Отмена</button>
+      <button class="btn btn--primary" id="modal-save">Сохранить</button>
     </div>
   </div>
-</body>
+</div>
+
+<div class="modal-overlay" id="create-task-modal">
+  <div class="modal">
+    <div class="modal__head">
+      <h2 class="modal__title">Новая задача</h2>
+      <button class="btn btn--ghost btn--sm" id="create-task-close">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label class="label" for="new-task-title">Название задачи *</label>
+        <input class="input" id="new-task-title" type="text" placeholder="Что нужно сделать?">
+      </div>
+      <div class="field">
+        <label class="label" for="new-task-desc">Описание</label>
+        <textarea class="textarea" id="new-task-desc"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="new-task-assignee">Исполнитель</label>
+        <select class="select" id="new-task-assignee">
+          <option value="">Без исполнителя</option>
+          <option value="1">Иван Петров</option>
+          <option value="2">Мария Соколова</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="new-task-priority">Приоритет</label>
+        <select class="select" id="new-task-priority">
+          <option value="low">Низкий</option>
+          <option value="medium" selected>Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="new-task-due">Срок</label>
+        <input class="input" id="new-task-due" type="date">
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" id="create-task-cancel">Отмена</button>
+      <button class="btn btn--primary" id="create-task-save">Создать</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<script src="js/kanban.js"></script>
 </body>
 </html>

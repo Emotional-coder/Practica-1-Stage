@@ -14,17 +14,16 @@
     <div class="auth__brand"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</div>
     <h1 id="login-title">Вход в систему</h1>
 
-    <form action="my-tasks.html" method="get" novalidate>
+    <form id="login-form" novalidate>
       <div class="field">
         <label for="email">E-mail</label>
         <input class="input" id="email" name="email" type="email"
-               value="ivan.petrov@example.com" autocomplete="username" required>
+      value="ivan@example.com" autocomplete="username" required>
       </div>
 
       <div class="field">
         <label for="password">Пароль</label>
-        <input class="input" id="password" name="password" type="password"
-               value="demo1234" autocomplete="current-password" required>
+        <input class="input" id="password" name="password" type="password" value="password" required>
       </div>
 
       <div class="field">
@@ -46,5 +45,6 @@
     </div>
   </section>
 </main>
+  <script src="js/login.js"></script>
 </body>
 </html>

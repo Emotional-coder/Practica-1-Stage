@@ -3,7 +3,7 @@ $host = '127.0.0.1';
 $port = '3307'; 
 $db   = 'project_management';
 $user = 'root';
-$pass = 'ВАШ_ПАРОЛЬ'; 
+$pass = 'root'; 
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=$charset";
