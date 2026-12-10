@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function showToast(message, type = 'success') {
         const container = document.getElementById('toast-container');
+        if (!container) return;
+
         const toast = document.createElement('div');
         toast.className = `alert alert--${type}`;
         toast.style.marginBottom = '10px';
@@ -24,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toast.textContent = message;
         
         container.appendChild(toast);
-        setTimeout(() => toast.remove(), 3000); 
+        setTimeout(() => toast.remove(), 3000);
     }
 
     async function loadData() {
@@ -34,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 credentials: 'include' 
             });
             if (!response.ok) throw new Error('Ошибка сети');
+            
             const data = await response.json();
             serverTasks = data.tasks;
             
@@ -56,7 +59,9 @@ document.addEventListener('DOMContentLoaded', () => {
             renderBoard();
         } catch (error) {
             console.error('Ошибка загрузки:', error);
-            showToast('Не удалось загрузить задачи', 'error');
+            if (board) {
+                board.innerHTML = `<div class="alert alert--error">Не удалось загрузить задачи. Проверьте, запущен ли сервер.</div>`;
+            }
         }
     }
 
@@ -162,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const result = await response.json();
 
                         if (!response.ok) {
-                            alert(result.error); // Оставляем alert для важных ошибок блокировки
+                            alert(result.error);
                             evt.from.insertBefore(evt.item, evt.from.children[evt.oldIndex]);
                         } else {
                             await loadData();
@@ -194,11 +199,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (document.getElementById('modal-close')) document.getElementById('modal-close').addEventListener('click', closeEditModal);
     if (document.getElementById('modal-cancel')) document.getElementById('modal-cancel').addEventListener('click', closeEditModal);
+    
     if (document.getElementById('modal-save')) {
-        document.getElementById('modal-save').addEventListener('click', () => {
+        document.getElementById('modal-save').addEventListener('click', async () => {
+            if (!currentTaskId) return;
 
-            showToast('Изменения сохранены (демо)');
-            closeEditModal();
+            const taskData = {
+                task_id: currentTaskId,
+                title: document.getElementById('modal-title').textContent,
+                description: document.getElementById('modal-desc').value,
+                priority: document.getElementById('modal-priority').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:8000/api/update_task.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(taskData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showToast('Изменения сохранены');
+                    closeEditModal();
+                    await loadData();
+                } else {
+                    showToast(result.error || 'Ошибка сохранения', 'error');
+                }
+            } catch (error) {
+                showToast('Ошибка сети', 'error');
+            }
         });
     }
 
@@ -255,6 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
     if (assigneeFilter) assigneeFilter.addEventListener('change', renderBoard);
     if (priorityFilter) priorityFilter.addEventListener('change', renderBoard);
     if (dueFilter) dueFilter.addEventListener('change', renderBoard);
