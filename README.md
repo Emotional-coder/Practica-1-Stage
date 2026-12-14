@@ -174,7 +174,7 @@ Drag-and-Drop: <img width="1670" height="766" alt="Kanban-switch" src="https://g
 
 Изменение приоритета: <img width="408" height="121" alt="Снимок экрана 2026-12-10 125558" src="https://github.com/user-attachments/assets/dd0e121d-b1d6-4e42-86c4-b307992cd90f" />
 
-Создание нового проекта:![Uploading image3.png…]()
+Создание нового проекта: <img width="612" height="417" alt="image3" src="https://github.com/user-attachments/assets/61c4844d-6310-4964-8b7e-dce305126ec0" />
 
 Наличие созданного проекта:<img width="333" height="247" alt="image4" src="https://github.com/user-attachments/assets/3f5a6c0c-56a7-4f5a-bf21-f03ed7ca9bca" />
 
