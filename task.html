@@ -3,20 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Задача #142 — Реализовать авторизацию на PHP | ProjectHub</title>
+  <title>Карточка задачи | ProjectHub</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
 <div class="app">
-
   <header class="topbar">
     <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
-    <form class="topbar__search" role="search">
-      <label class="sr-only" for="q">Поиск</label>
-      <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
-    </form>
     <span class="spacer"></span>
     <a class="user-chip" href="profile.html">
       <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
@@ -28,8 +23,8 @@
     <nav class="nav" aria-label="Основная навигация">
       <a class="nav__link" href="my-tasks.html">Мои задачи</a>
       <a class="nav__link" href="projects.html">Проекты</a>
-      <a class="nav__link is-active" href="kanban.html" aria-current="page">Kanban-доска</a>
-      <a class="nav__link" href="tasks.html">Задачи</a>
+      <a class="nav__link" href="kanban.html">Kanban-доска</a>
+      <a class="nav__link is-active" href="tasks.html" aria-current="page">Задачи</a>
       <a class="nav__link" href="calendar.html">Календарь</a>
       <a class="nav__link" href="reports.html">Отчёты</a>
       <p class="nav__label">Администрирование</p>
@@ -38,266 +33,137 @@
       <a class="nav__link" href="admin-log.html">Журнал</a>
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link" href="profile.html">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
   <main class="main" id="main">
-
     <p class="breadcrumbs">
       <a href="projects.html">Проекты</a> /
-      <a href="project.html">Сайт компании</a> /
-      <a href="tasks.html">Задачи</a> / #142
+      <a href="projects.html" id="crumb-project">Проект</a> /
+      <a href="tasks.html">Задачи</a> / <span id="crumb-task">#</span>
     </p>
 
     <div class="page-head">
       <div>
-        <h1>Реализовать авторизацию на PHP</h1>
+        <h1 id="task-title">Загрузка...</h1>
         <p class="row small" style="margin:0">
-          <span class="badge badge--doing">В работе</span>
-          <span class="badge badge--warning">Высокий приоритет</span>
-          <span class="badge badge--blocked">Заблокирована зависимостью</span>
-          <span class="muted">Создана 12.12.2025 · Автор: Иван Петров</span>
+          <span class="badge badge--todo" id="task-status-badge">…</span>
+          <span class="badge badge--muted" id="task-priority-badge">…</span>
+          <span class="badge badge--blocked" id="task-blocked-badge" style="display:none;">Заблокирована</span>
+          <span class="muted" id="task-meta"></span>
         </p>
       </div>
       <div class="page-head__actions">
-        <button class="btn" type="button">История</button>
-        <button class="btn" type="button">Удалить</button>
-        <button class="btn btn--primary" type="button">Сохранить</button>
+        <a href="kanban.html" class="btn" id="btn-to-kanban">На доску</a>
+        <button class="btn btn--primary" type="button" id="btn-save-task">Сохранить</button>
       </div>
     </div>
 
-    <div class="alert alert--warning" role="status">
-      <span aria-hidden="true">⚠</span>
-      <div>
-        <strong>Задача заблокирована.</strong>
-        Нельзя завершить, пока не выполнены предшествующие задачи:
-        <a href="task.html">#138 «Спроектировать схему базы данных»</a>.
-      </div>
+    <div id="task-loader" class="state" style="display:none;">
+      <p class="state__title">Загрузка задачи...</p>
     </div>
 
-    <div class="grid-2">
-
+    <div id="task-content" class="grid-2" style="display:none;">
       <div class="stack">
-
-        <section class="card" aria-labelledby="t-desc">
-          <div class="card__head"><h2 class="card__title" id="t-desc">Описание</h2></div>
+        <section class="card">
+          <div class="card__head"><h2 class="card__title">Описание</h2></div>
           <div class="card__body">
-            <p style="margin:0">
-              Реализовать регистрацию и вход пользователей: хеширование паролей через
-              <code>password_hash</code>/<code>password_verify</code>, хранение сессии,
-              серверная проверка ролей и прав доступа к проектам.
-            </p>
-          </div>
-        </section>
-
-        <section class="card" aria-labelledby="t-check">
-          <div class="card__head">
-            <h2 class="card__title" id="t-check">Чек-лист</h2>
-            <span class="muted small">2 из 5</span>
-          </div>
-          <div class="card__body">
-            <div class="progress" role="img" aria-label="Выполнено 2 из 5 пунктов">
-              <div class="progress__bar" style="width:40%"></div>
+            <div class="field">
+              <label class="sr-only" for="edit-desc">Описание задачи</label>
+              <textarea class="textarea" id="edit-desc" placeholder="Описание задачи..."></textarea>
             </div>
-            <ul class="checklist" style="margin-top:12px">
-              <li class="checklist__item is-done">
-                <input type="checkbox" checked disabled aria-label="Выполнено">
-                <span>Создать таблицу users</span>
-              </li>
-              <li class="checklist__item is-done">
-                <input type="checkbox" checked disabled aria-label="Выполнено">
-                <span>Реализовать регистрацию</span>
-              </li>
-              <li class="checklist__item">
-                <input type="checkbox" disabled aria-label="Не выполнено">
-                <span>Реализовать вход и сессию</span>
-              </li>
-              <li class="checklist__item">
-                <input type="checkbox" disabled aria-label="Не выполнено">
-                <span>Добавить проверку ролей</span>
-              </li>
-              <li class="checklist__item">
-                <input type="checkbox" disabled aria-label="Не выполнено">
-                <span>Проверить защиту от SQL-инъекций</span>
-              </li>
-            </ul>
-            <form method="get" action="task.html" class="row" style="margin-top:12px">
-              <label class="sr-only" for="new-item">Новый пункт чек-листа</label>
-              <input class="input" id="new-item" name="item" placeholder="Добавить пункт…" style="flex:1">
-              <button class="btn btn--sm" type="submit">Добавить</button>
-            </form>
           </div>
         </section>
 
-        <section class="card" aria-labelledby="t-comments">
+        <section class="card">
           <div class="card__head">
-            <h2 class="card__title" id="t-comments">Комментарии</h2>
-            <span class="muted small">2</span>
+            <h2 class="card__title">Чек-лист (<span id="chk-count">0</span>)</h2>
           </div>
           <div class="card__body">
-
-            <article class="comment">
-              <span class="avatar" aria-hidden="true">МС</span>
-              <div class="comment__body">
-                <div class="comment__head">
-                  <span class="comment__author">Мария Соколова</span>
-                  <time class="comment__time" datetime="2025-12-13T10:20">13.12, 10:20</time>
-                </div>
-                <p class="comment__text">
-                  Начинаю с таблицы пользователей. Уточни: роль храним строкой или отдельной таблицей?
-                </p>
-              </div>
-            </article>
-
-            <article class="comment">
-              <span class="avatar" aria-hidden="true">ИП</span>
-              <div class="comment__body">
-                <div class="comment__head">
-                  <span class="comment__author">Иван Петров</span>
-                  <time class="comment__time" datetime="2025-12-13T11:05">13.12, 11:05</time>
-                </div>
-                <p class="comment__text">
-                  Отдельной таблицей <code>roles</code> — так проще расширять. В <code>users</code>
-                  оставь только <code>role_id</code>.
-                </p>
-              </div>
-            </article>
-
-            <form method="get" action="task.html" style="margin-top:16px">
-              <div class="field">
-                <label for="comment-text">Новый комментарий</label>
-                <textarea class="textarea" id="comment-text" name="comment"
-                          placeholder="Напишите комментарий…" required></textarea>
-                <span class="hint">Поддерживается обычный текст. Разметка не интерпретируется.</span>
-              </div>
-              <button class="btn btn--primary btn--sm" type="submit">Отправить</button>
-            </form>
-
+            <div id="chk-list" class="checklist" style="margin-bottom:12px;"></div>
+            <div class="row">
+              <input class="input" id="new-chk" type="text" placeholder="Добавить пункт..." style="flex:1;">
+              <button class="btn btn--sm" type="button" id="btn-add-chk">+</button>
+            </div>
           </div>
         </section>
 
-        <section class="card" aria-labelledby="t-history">
-          <div class="card__head"><h2 class="card__title" id="t-history">История</h2></div>
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">Комментарии (<span id="comments-count">0</span>)</h2>
+          </div>
           <div class="card__body">
-            <ul class="timeline">
-              <li><strong>13.12, 11:05</strong> — Иван Петров добавил комментарий</li>
-              <li><strong>13.12, 09:40</strong> — Мария Соколова переместила задачу: Бэклог → В работе</li>
-              <li><strong>12.12, 16:15</strong> — Иван Петров назначил исполнителя: Мария Соколова</li>
-              <li><strong>12.12, 15:50</strong> — Иван Петров добавил зависимость от #138</li>
-              <li><strong>12.12, 15:30</strong> — Иван Петров создал задачу</li>
-            </ul>
+            <div id="comments-list" style="margin-bottom:12px;"></div>
+            <div class="field">
+              <label class="sr-only" for="new-comment">Комментарий</label>
+              <textarea class="textarea" id="new-comment" placeholder="Написать комментарий..."></textarea>
+            </div>
+            <button class="btn btn--sm" type="button" id="btn-add-comment">Отправить</button>
           </div>
         </section>
-
       </div>
 
-      <!-- ================= Правая колонка ================= -->
       <div class="stack">
-
-        <section class="card" aria-labelledby="t-props">
-          <div class="card__head"><h2 class="card__title" id="t-props">Свойства</h2></div>
+        <section class="card">
+          <div class="card__head"><h2 class="card__title">Свойства</h2></div>
           <div class="card__body">
-
             <div class="field">
-              <label for="assignee">Исполнитель</label>
-              <select class="select" id="assignee" name="assignee">
-                <option value="">Без исполнителя</option>
-                <option selected>Мария Соколова</option>
-                <option>Иван Петров</option>
-                <option>Алексей Кузнецов</option>
-              </select>
-              <span class="hint">В списке только участники проекта.</span>
-            </div>
-
-            <div class="field">
-              <label for="status">Статус</label>
-              <select class="select" id="status" name="status">
-                <option>Бэклог</option>
-                <option selected>В работе</option>
-                <option>На проверке</option>
-                <option disabled>Готово — заблокировано зависимостью</option>
+              <label class="label" for="edit-priority">Приоритет</label>
+              <select class="select" id="edit-priority">
+                <option value="low">Низкий</option>
+                <option value="medium">Средний</option>
+                <option value="high">Высокий</option>
               </select>
             </div>
-
             <div class="field">
-              <label for="priority">Приоритет</label>
-              <select class="select" id="priority" name="priority">
-                <option>Низкий</option>
-                <option>Средний</option>
-                <option selected>Высокий</option>
-              </select>
+              <label class="label" for="edit-status">Статус</label>
+              <select class="select" id="edit-status"></select>
             </div>
-
             <div class="field" style="margin-bottom:0">
-              <label for="due">Срок</label>
-              <input class="input" id="due" name="due" type="date" value="2025-12-19">
+              <label class="label">Исполнитель</label>
+              <input class="input" id="view-assignee" type="text" disabled>
             </div>
-
           </div>
         </section>
 
-        <section class="card" aria-labelledby="t-deps">
+        <section class="card">
           <div class="card__head">
-            <h2 class="card__title" id="t-deps">Зависимости</h2>
-            <button class="btn btn--ghost btn--sm" type="button">+ Добавить</button>
+            <h2 class="card__title">Зависимости</h2>
+          </div>
+          <div class="card__body" id="deps-box">
+            <span class="muted small">Загрузка...</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">Трудозатраты (<span id="time-total">0 мин</span>)</h2>
           </div>
           <div class="card__body">
-            <p class="small muted" style="margin:0 0 8px">Предшествующие задачи (должны быть выполнены):</p>
-            <ul class="stack" style="gap:8px">
-              <li class="row">
-                <span class="badge badge--doing">В работе</span>
-                <a href="task.html">#138 Спроектировать схему базы данных</a>
-              </li>
-            </ul>
-
-            <hr style="border:0;border-top:1px solid var(--c-border);margin:14px 0">
-
-            <p class="small muted" style="margin:0 0 8px">Зависимые задачи (ждут эту):</p>
-            <ul class="stack" style="gap:8px">
-              <li class="row">
-                <span class="badge badge--todo">Бэклог</span>
-                <a href="task.html">#147 Личный кабинет пользователя</a>
-              </li>
-              <li class="row">
-                <span class="badge badge--todo">Бэклог</span>
-                <a href="task.html">#151 Разграничение прав</a>
-              </li>
-            </ul>
-
-            <div class="alert alert--error" style="margin:14px 0 0">
-              <span aria-hidden="true">⛔</span>
-              <div><strong>Цикл запрещён.</strong> Нельзя добавить #138 как зависимую от #142.</div>
+            <div id="time-list" style="margin-bottom:10px; font-size:13px;"></div>
+            <div class="row">
+              <input class="input" id="time-min" type="number" min="1" placeholder="Мин." style="width:80px;">
+              <input class="input" id="time-comment" type="text" placeholder="Комментарий" style="flex:1;">
+              <button class="btn btn--sm" type="button" id="btn-add-time">+</button>
             </div>
           </div>
         </section>
 
-        <section class="card" aria-labelledby="t-time">
-          <div class="card__head">
-            <h2 class="card__title" id="t-time">Трудозатраты</h2>
-            <button class="btn btn--ghost btn--sm" type="button">+ Внести</button>
-          </div>
+        <section class="card">
+          <div class="card__head"><h2 class="card__title">История</h2></div>
           <div class="card__body">
-            <p class="stat__value" style="font-size:1.3rem">4 ч 30 мин</p>
-            <p class="muted small" style="margin:0 0 12px">Всего по задаче</p>
-            <div class="table-wrap">
-              <table class="table">
-                <thead>
-                  <tr><th scope="col">Дата</th><th scope="col">Кто</th><th scope="col" class="num">Время</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>13.12</td><td>М. Соколова</td><td class="num">2 ч 30 мин</td></tr>
-                  <tr><td>12.12</td><td>М. Соколова</td><td class="num">2 ч 00 мин</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <ul class="timeline" id="history-list"></ul>
           </div>
         </section>
-
       </div>
     </div>
-
   </main>
 </div>
+
+<div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/task.js"></script>
 </body>
 </html>

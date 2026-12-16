@@ -3,26 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Название страницы | ProjectHub</title>
+  <title>Журнал действий | ProjectHub</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
 <div class="app">
-
   <header class="topbar">
-    <a class="brand" href="my-tasks.html">
-      <span class="brand__mark" aria-hidden="true">P</span> ProjectHub
-    </a>
+    <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
     <form class="topbar__search" role="search">
-      <label class="sr-only" for="q">Поиск по задачам и проектам</label>
+      <label class="sr-only" for="q">Поиск</label>
       <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
     </form>
     <span class="spacer"></span>
     <a class="user-chip" href="profile.html">
-      <span class="avatar" aria-hidden="true">ИП</span>
-      <span>Иван Петров</span>
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
       <span class="badge badge--muted">Руководитель</span>
     </a>
   </header>
@@ -35,34 +31,71 @@
       <a class="nav__link" href="tasks.html">Задачи</a>
       <a class="nav__link" href="calendar.html">Календарь</a>
       <a class="nav__link" href="reports.html">Отчёты</a>
-
       <p class="nav__label">Администрирование</p>
       <a class="nav__link" href="admin-users.html">Пользователи</a>
       <a class="nav__link" href="admin-roles.html">Роли</a>
-      <a class="nav__link" href="admin-log.html">Журнал</a>
-
+      <a class="nav__link is-active" href="admin-log.html" aria-current="page">Журнал</a>
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link" href="profile.html">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
   <main class="main" id="main">
-   
-    <div class="page-head"><h1>Журнал действий</h1></div>
-    <section class="card">
-    <div class="card__body" style="padding:0">
-    <table class="table">
-      <thead><tr><th>Дата</th><th>Пользователь</th><th>Действие</th><th>IP</th></tr></thead>
-      <tbody>
-        <tr><td>13.12 11:05</td><td>Иван Петров</td><td>Добавил комментарий к #142</td><td>192.168.1.1</td></tr>
-        <tr><td>13.12 09:40</td><td>Мария Соколова</td><td>Переместила #142 в "В работе"</td><td>192.168.1.2</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-  </main>
+    <div class="page-head">
+      <div>
+        <h1>Журнал действий</h1>
+        <p class="muted small" style="margin:0">Последние действия пользователей по задачам</p>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn" type="button" id="btn-refresh-log">Обновить</button>
+      </div>
+    </div>
 
+    <form class="filters" id="log-filters" onsubmit="return false;">
+      <div class="filters__row">
+        <div class="filters__item" style="min-width:240px; flex:1;">
+          <label class="label" for="log-search">Поиск по журналу</label>
+          <input class="input" id="log-search" type="search" placeholder="Пользователь, действие или задача...">
+        </div>
+      </div>
+    </form>
+
+    <div id="log-loader" class="state" style="display:none;">
+      <p class="state__title">Загрузка журнала...</p>
+    </div>
+
+    <div id="log-error" style="display:none;"></div>
+
+    <section class="card" id="log-card" style="display:none;">
+      <div class="card__head">
+        <h2 class="card__title">История изменений</h2>
+        <span class="small muted" id="log-total">0 записей</span>
+      </div>
+      <div class="card__body" style="padding:0">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Дата и время</th>
+                <th scope="col">Пользователь</th>
+                <th scope="col">Действие</th>
+                <th scope="col">Задача</th>
+              </tr>
+            </thead>
+            <tbody id="log-tbody">
+              <tr><td colspan="4" class="muted">Загрузка...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
+
+<div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/admin-log.js"></script>
 </body>
 </html>

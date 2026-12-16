@@ -3,26 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Название страницы | ProjectHub</title>
+  <title>Роли и права | ProjectHub</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
 <div class="app">
-
   <header class="topbar">
-    <a class="brand" href="my-tasks.html">
-      <span class="brand__mark" aria-hidden="true">P</span> ProjectHub
-    </a>
+    <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
     <form class="topbar__search" role="search">
-      <label class="sr-only" for="q">Поиск по задачам и проектам</label>
+      <label class="sr-only" for="q">Поиск</label>
       <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
     </form>
     <span class="spacer"></span>
     <a class="user-chip" href="profile.html">
-      <span class="avatar" aria-hidden="true">ИП</span>
-      <span>Иван Петров</span>
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
       <span class="badge badge--muted">Руководитель</span>
     </a>
   </header>
@@ -35,35 +31,71 @@
       <a class="nav__link" href="tasks.html">Задачи</a>
       <a class="nav__link" href="calendar.html">Календарь</a>
       <a class="nav__link" href="reports.html">Отчёты</a>
-
       <p class="nav__label">Администрирование</p>
       <a class="nav__link" href="admin-users.html">Пользователи</a>
-      <a class="nav__link" href="admin-roles.html">Роли</a>
+      <a class="nav__link is-active" href="admin-roles.html" aria-current="page">Роли</a>
       <a class="nav__link" href="admin-log.html">Журнал</a>
-
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link" href="profile.html">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
   <main class="main" id="main">
-    
-    <div class="page-head"><h1>Роли и права</h1></div>
-<section class="card">
-  <div class="card__body" style="padding:0">
-    <table class="table">
-      <thead><tr><th>Роль</th><th>Описание</th><th>Пользователей</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Администратор</strong></td><td>Полный доступ ко всему</td><td>1</td></tr>
-        <tr><td><strong>Руководитель</strong></td><td>Управление проектами</td><td>3</td></tr>
-        <tr><td><strong>Участник</strong></td><td>Работа с задачами</td><td>12</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-  </main>
+    <div class="page-head">
+      <div>
+        <h1>Роли и права</h1>
+        <p class="muted small" style="margin:0">Справочник ролей системы и количество пользователей в каждой роли</p>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn" type="button" id="btn-refresh-roles">Обновить</button>
+      </div>
+    </div>
 
+    <div id="roles-loader" class="state" style="display:none;">
+      <p class="state__title">Загрузка ролей...</p>
+    </div>
+
+    <div id="roles-error" style="display:none;"></div>
+
+    <section class="card" id="roles-card" style="display:none;">
+      <div class="card__head">
+        <h2 class="card__title">Роли в системе</h2>
+        <span class="small muted" id="roles-total">0</span>
+      </div>
+      <div class="card__body" style="padding:0">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Роль</th>
+                <th scope="col">Описание</th>
+                <th scope="col" class="num">Пользователей</th>
+              </tr>
+            </thead>
+            <tbody id="roles-tbody">
+              <tr><td colspan="4" class="muted">Загрузка...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="alert alert--warning" style="margin-top:20px;">
+      <span aria-hidden="true">ℹ</span>
+      <div>
+        <strong>Примечание.</strong> Роли заданы в справочнике БД:
+        <code>admin</code> (администратор), <code>manager</code> (руководитель проекта) и <code>member</code> (участник).
+        Назначение ролей пользователям выполняется на экране «Пользователи».
+      </div>
+    </div>
+  </main>
 </div>
+
+<div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/admin-roles.js"></script>
 </body>
 </html>

@@ -11,9 +11,7 @@
 <body>
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="my-tasks.html">
-      <span class="brand__mark" aria-hidden="true">P</span> ProjectHub
-    </a>
+    <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
     <form class="topbar__search" role="search">
       <label class="sr-only" for="q">Поиск</label>
       <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
@@ -39,42 +37,27 @@
       <a class="nav__link" href="admin-log.html">Журнал</a>
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link" href="profile.html">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
   <main class="main" id="main">
     <div class="page-head">
-      <h1>Все задачи</h1>
-      <button class="btn btn--primary" type="button">+ Новая задача</button>
+      <h1>Задачи проекта</h1>
     </div>
 
-    <form class="filters" method="get" action="tasks.html">
+    <form class="filters" onsubmit="return false;">
       <div class="filters__row">
         <div class="filters__item">
-          <label class="label" for="f-search">Поиск</label>
-          <input class="input" id="f-search" name="search" type="search" placeholder="Название задачи...">
-        </div>
-        <div class="filters__item">
-          <label class="label" for="f-project">Проект</label>
-          <select class="select" id="f-project" name="project">
-            <option value="">Все проекты</option>
-            <option value="1">Сайт компании</option>
-            <option value="2">Мобильное приложение</option>
-          </select>
+          <label class="label" for="f-project-select">Проект</label>
+          <select class="select" id="f-project-select"></select>
         </div>
         <div class="filters__item">
           <label class="label" for="f-status">Статус</label>
-          <select class="select" id="f-status" name="status">
+          <select class="select" id="f-status">
             <option value="">Любой</option>
-            <option value="todo">Бэклог</option>
-            <option value="doing">В работе</option>
-            <option value="review">На проверке</option>
-            <option value="done">Готово</option>
           </select>
         </div>
-        <span class="spacer"></span>
-        <button class="btn btn--sm" type="submit">Найти</button>
       </div>
     </form>
 
@@ -86,45 +69,14 @@
               <tr>
                 <th scope="col">ID</th>
                 <th scope="col">Задача</th>
-                <th scope="col">Проект</th>
                 <th scope="col">Исполнитель</th>
                 <th scope="col">Срок</th>
                 <th scope="col">Статус</th>
+                <th scope="col">Приоритет</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>142</td>
-                <td><a href="task.html">Реализовать авторизацию</a></td>
-                <td>Сайт компании</td>
-                <td><span class="avatar" title="Мария Соколова">МС</span> М. Соколова</td>
-                <td>19.12</td>
-                <td><span class="badge badge--doing">В работе</span></td>
-              </tr>
-              <tr>
-                <td>138</td>
-                <td><a href="task.html">Спроектировать схему БД</a></td>
-                <td>Сайт компании</td>
-                <td><span class="avatar" title="Иван Петров">ИП</span> И. Петров</td>
-                <td><span class="badge badge--danger">Просрочено (14.12)</span></td>
-                <td><span class="badge badge--doing">В работе</span></td>
-              </tr>
-              <tr>
-                <td>147</td>
-                <td><a href="task.html">Личный кабинет</a></td>
-                <td>Сайт компании</td>
-                <td>—</td>
-                <td>25.12</td>
-                <td><span class="badge badge--todo">Бэклог</span></td>
-              </tr>
-              <tr>
-                <td>151</td>
-                <td><a href="task.html">Разграничение прав</a></td>
-                <td>Сайт компании</td>
-                <td>—</td>
-                <td>28.12</td>
-                <td><span class="badge badge--todo">Бэклог</span></td>
-              </tr>
+            <tbody id="tasks-tbody">
+              <tr><td colspan="6" class="muted">Загрузка...</td></tr>
             </tbody>
           </table>
         </div>
@@ -132,6 +84,8 @@
     </section>
   </main>
 </div>
+
 <script src="js/auth.js"></script>
+<script src="js/tasks.js"></script>
 </body>
 </html>

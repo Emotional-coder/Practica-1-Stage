@@ -12,9 +12,14 @@
 <div class="app">
   <header class="topbar">
     <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
+    <form class="topbar__search" role="search">
+      <label class="sr-only" for="q">Поиск</label>
+      <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
+    </form>
     <span class="spacer"></span>
     <a class="user-chip" href="profile.html">
-      <span class="avatar">ИП</span><span>Иван Петров</span>
+      <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
+      <span class="badge badge--muted">Руководитель</span>
     </a>
   </header>
 
@@ -32,125 +37,61 @@
       <a class="nav__link" href="admin-log.html">Журнал</a>
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link" href="profile.html">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
   <main class="main" id="main">
     <div class="page-head">
       <h1>Отчёты</h1>
-      <div class="page-head__actions">
-        <button class="btn">Экспорт в CSV</button>
-      </div>
     </div>
 
     <div class="stats" style="margin-bottom:24px">
       <div class="stat">
-        <p class="stat__label">Общий прогресс</p>
-        <p class="stat__value">38%</p>
-      </div>
-      <div class="stat stat--danger">
-        <p class="stat__label">Просроченные задачи</p>
-        <p class="stat__value">4</p>
+        <p class="stat__label">Проектов</p>
+        <p class="stat__value" id="rep-projects">0</p>
       </div>
       <div class="stat">
-        <p class="stat__label">Задач закрыто за месяц</p>
-        <p class="stat__value">28</p>
+        <p class="stat__label">Всего задач</p>
+        <p class="stat__value" id="rep-total">0</p>
+      </div>
+      <div class="stat stat--danger">
+        <p class="stat__label">Просрочено</p>
+        <p class="stat__value" id="rep-overdue">0</p>
       </div>
       <div class="stat stat--success">
-        <p class="stat__label">Затрачено часов</p>
-        <p class="stat__value">142 ч</p>
+        <p class="stat__label">Затрачено времени</p>
+        <p class="stat__value" id="rep-time">0 ч</p>
       </div>
     </div>
 
-    <div class="grid-2">
-      <section class="card">
-        <div class="card__head">
-          <h2 class="card__title">Прогресс по проектам</h2>
+    <section class="card">
+      <div class="card__head">
+        <h2 class="card__title">Прогресс по проектам</h2>
+      </div>
+      <div class="card__body" style="padding:0">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Проект</th>
+                <th class="num">Всего</th>
+                <th class="num">Готово</th>
+                <th class="num">Просрочено</th>
+                <th style="width:30%">Прогресс</th>
+              </tr>
+            </thead>
+            <tbody id="reports-tbody">
+              <tr><td colspan="5" class="muted">Загрузка...</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="card__body" style="padding:0">
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>Проект</th>
-                  <th class="num">Задач</th>
-                  <th class="num">Готово</th>
-                  <th style="width:30%">Прогресс</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Сайт компании</td>
-                  <td class="num">24</td>
-                  <td class="num">10</td>
-                  <td>
-                    <div class="row">
-                      <div class="progress" style="flex:1"><div class="progress__bar" style="width:42%"></div></div>
-                      <span class="small muted">42%</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Мобильное приложение</td>
-                  <td class="num">50</td>
-                  <td class="num">5</td>
-                  <td>
-                    <div class="row">
-                      <div class="progress" style="flex:1"><div class="progress__bar" style="width:10%"></div></div>
-                      <span class="small muted">10%</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Ребрендинг</td>
-                  <td class="num">12</td>
-                  <td class="num">12</td>
-                  <td>
-                    <div class="row">
-                      <div class="progress" style="flex:1"><div class="progress__bar progress__bar--done" style="width:100%"></div></div>
-                      <span class="small muted">100%</span>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card__head">
-          <h2 class="card__title">Просроченные задачи</h2>
-        </div>
-        <div class="card__body" style="padding:0">
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>Задача</th>
-                  <th>Исполнитель</th>
-                  <th>Срок</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><a href="task.html">Спроектировать схему БД</a></td>
-                  <td>И. Петров</td>
-                  <td class="badge--danger">14.12</td>
-                </tr>
-                <tr>
-                  <td><a href="task.html">Собрать требования</a></td>
-                  <td>М. Соколова</td>
-                  <td class="badge--danger">10.12</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 </div>
+
+<script src="js/auth.js"></script>
+<script src="js/reports.js"></script>
 </body>
 </html>

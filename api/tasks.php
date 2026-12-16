@@ -10,39 +10,123 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
-$userId = $_SESSION['user_id'];
+$userId = (int)$_SESSION['user_id'];
+$userRole = (int)($_SESSION['user_role'] ?? 3);
 
 if ($method === 'GET') {
+    $mine = isset($_GET['mine']) && $_GET['mine'] === '1';
     $projectId = isset($_GET['project_id']) ? (int)$_GET['project_id'] : 0;
-    if ($projectId === 0) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Не указан ID проекта']);
-        exit;
+
+    $tasks = [];
+
+    if ($mine) {
+        if ($userRole === 1) {
+            $sql = "
+                SELECT t.*, u.name AS assignee_name, s.name AS status_name, s.position AS status_position, s.is_final, p.name AS project_name
+                FROM tasks t
+                JOIN statuses s ON t.status_id = s.id
+                JOIN projects p ON t.project_id = p.id
+                LEFT JOIN users u ON t.assignee_id = u.id
+                WHERE t.assignee_id = ?
+            ";
+            $params = [$userId];
+        } else {
+            $sql = "
+                SELECT t.*, u.name AS assignee_name, s.name AS status_name, s.position AS status_position, s.is_final, p.name AS project_name
+                FROM tasks t
+                JOIN statuses s ON t.status_id = s.id
+                JOIN projects p ON t.project_id = p.id
+                JOIN project_members pm ON pm.project_id = t.project_id AND pm.user_id = ?
+                LEFT JOIN users u ON t.assignee_id = u.id
+                WHERE t.assignee_id = ?
+            ";
+            $params = [$userId, $userId];
+        }
+
+        if ($projectId > 0) {
+            $sql .= " AND t.project_id = ?";
+            $params[] = $projectId;
+        }
+        $sql .= " ORDER BY t.due_date IS NULL, t.due_date ASC, t.id DESC";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        $tasks = $stmt->fetchAll();
+    } else {
+        if ($projectId === 0) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Не указан project_id']);
+            exit;
+        }
+
+        if ($userRole !== 1) {
+            $stmt = $pdo->prepare("SELECT 1 FROM project_members WHERE project_id = ? AND user_id = ?");
+            $stmt->execute([$projectId, $userId]);
+            if (!$stmt->fetch()) {
+                http_response_code(403);
+                echo json_encode(['error' => 'У вас нет доступа к этому проекту']);
+                exit;
+            }
+        }
+
+        $stmt = $pdo->prepare("
+            SELECT t.*, u.name AS assignee_name, s.name AS status_name, s.position AS status_position, s.is_final, p.name AS project_name
+            FROM tasks t
+            LEFT JOIN users u ON t.assignee_id = u.id
+            JOIN statuses s ON t.status_id = s.id
+            JOIN projects p ON t.project_id = p.id
+            WHERE t.project_id = ?
+            ORDER BY s.position ASC, t.position ASC
+        ");
+        $stmt->execute([$projectId]);
+        $tasks = $stmt->fetchAll();
     }
 
-    $stmt = $pdo->prepare("SELECT role_in_project FROM project_members WHERE project_id = ? AND user_id = ?");
-    $stmt->execute([$projectId, $userId]);
-    if (!$stmt->fetch()) {
-        http_response_code(403);
-        echo json_encode(['error' => 'У вас нет доступа к этому проекту']);
-        exit;
+    if (count($tasks) > 0) {
+        $ids = array_map(fn($t) => (int)$t['id'], $tasks);
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+
+        $sqlDeps = "
+            SELECT td.task_id, td.depends_on_task_id AS id, dt.title, ds.is_final
+            FROM task_dependencies td
+            JOIN tasks dt ON dt.id = td.depends_on_task_id
+            JOIN statuses ds ON ds.id = dt.status_id
+            WHERE td.task_id IN ($placeholders)
+        ";
+        $stmt = $pdo->prepare($sqlDeps);
+        $stmt->execute($ids);
+        $depsRows = $stmt->fetchAll();
+
+        $depsMap = [];
+        foreach ($depsRows as $row) {
+            $tid = (int)$row['task_id'];
+            $depsMap[$tid][] = [
+                'id' => (int)$row['id'],
+                'title' => $row['title'],
+                'is_final' => (int)$row['is_final']
+            ];
+        }
+
+        foreach ($tasks as &$task) {
+            $tid = (int)$task['id'];
+            $deps = $depsMap[$tid] ?? [];
+            $task['dependencies'] = $deps;
+
+            $blocked = false;
+            foreach ($deps as $dep) {
+                if ((int)$dep['is_final'] === 0) { $blocked = true; break; }
+            }
+            $task['is_blocked'] = $blocked;
+        }
+        unset($task);
     }
 
-    $stmt = $pdo->prepare("
-        SELECT t.*, u.name as assignee_name, s.name as status_name 
-        FROM tasks t
-        LEFT JOIN users u ON t.assignee_id = u.id
-        JOIN statuses s ON t.status_id = s.id
-        WHERE t.project_id = ?
-        ORDER BY t.status_id, t.position ASC
-    ");
-    $stmt->execute([$projectId]);
-    echo json_encode(['tasks' => $stmt->fetchAll()]);
+    echo json_encode(['tasks' => $tasks]);
+    exit;
 }
-elseif ($method === 'POST') {
-    $data = json_decode(file_get_contents('php://input'), true);
-    if (!$data) $data = $_POST;
 
+if ($method === 'POST') {
+    $data = json_decode(file_get_contents('php://input'), true) ?? [];
     $projectId = (int)($data['project_id'] ?? 0);
     $title = trim($data['title'] ?? '');
     $description = trim($data['description'] ?? '');
@@ -50,18 +134,20 @@ elseif ($method === 'POST') {
     $priority = $data['priority'] ?? 'medium';
     $dueDate = !empty($data['due_date']) ? $data['due_date'] : null;
 
-    if ($projectId === 0 || empty($title)) {
+    if ($projectId === 0 || $title === '') {
         http_response_code(400);
         echo json_encode(['error' => 'ID проекта и название задачи обязательны']);
         exit;
     }
 
-    $stmt = $pdo->prepare("SELECT role_in_project FROM project_members WHERE project_id = ? AND user_id = ?");
-    $stmt->execute([$projectId, $userId]);
-    if (!$stmt->fetch()) {
-        http_response_code(403);
-        echo json_encode(['error' => 'Нет прав на добавление задач в этот проект']);
-        exit;
+    if ($userRole !== 1) {
+        $stmt = $pdo->prepare("SELECT 1 FROM project_members WHERE project_id = ? AND user_id = ?");
+        $stmt->execute([$projectId, $userId]);
+        if (!$stmt->fetch()) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Нет прав на добавление задач в этот проект']);
+            exit;
+        }
     }
 
     if ($assigneeId !== null) {
@@ -78,16 +164,24 @@ elseif ($method === 'POST') {
         $stmt = $pdo->prepare("SELECT id FROM statuses WHERE project_id = ? ORDER BY position ASC LIMIT 1");
         $stmt->execute([$projectId]);
         $status = $stmt->fetch();
-        $statusId = $status ? $status['id'] : 1; 
+        if (!$status) {
+            http_response_code(400);
+            echo json_encode(['error' => 'У проекта нет статусов']);
+            exit;
+        }
+        $statusId = (int)$status['id'];
 
-        $stmt = $pdo->prepare("SELECT MAX(position) as max_pos FROM tasks WHERE project_id = ? AND status_id = ?");
+        $stmt = $pdo->prepare("SELECT MAX(position) AS max_pos FROM tasks WHERE project_id = ? AND status_id = ?");
         $stmt->execute([$projectId, $statusId]);
         $pos = $stmt->fetch();
-        $newPosition = ($pos['max_pos'] ?? 0) + 1;
+        $newPosition = ((int)($pos['max_pos'] ?? 0)) + 1;
 
-        $stmt = $pdo->prepare("INSERT INTO tasks (project_id, status_id, creator_id, assignee_id, title, description, priority, due_date, position) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt = $pdo->prepare("
+            INSERT INTO tasks (project_id, status_id, creator_id, assignee_id, title, description, priority, due_date, position)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ");
         $stmt->execute([$projectId, $statusId, $userId, $assigneeId, $title, $description, $priority, $dueDate, $newPosition]);
-        $taskId = $pdo->lastInsertId();
+        $taskId = (int)$pdo->lastInsertId();
 
         $stmt = $pdo->prepare("INSERT INTO task_history (task_id, user_id, action) VALUES (?, ?, 'Создал задачу')");
         $stmt->execute([$taskId, $userId]);
@@ -98,4 +192,8 @@ elseif ($method === 'POST') {
         http_response_code(500);
         echo json_encode(['error' => 'Ошибка сервера: ' . $e->getMessage()]);
     }
+    exit;
 }
+
+http_response_code(405);
+echo json_encode(['error' => 'Метод не поддерживается']);

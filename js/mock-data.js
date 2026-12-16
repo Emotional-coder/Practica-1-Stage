@@ -1,18 +1,16 @@
 const MOCK_DATA = {
     users: [
         { id: 1, name: "Иван Петров", role: "manager" },
-        { id: 2, name: "Мария Соколова", role: "member" },
-        { id: 3, name: "Алексей Кузнецов", role: "admin" }
+        { id: 2, name: "Мария Соколова", role: "member" }
     ],
     statuses: [
-        { id: 5, name: "Бэклог", position: 1, is_final: 0 },
-        { id: 6, name: "В работе", position: 2, is_final: 0 },
-        { id: 7, name: "На проверке", position: 3, is_final: 0 },
-        { id: 8, name: "Готово", position: 4, is_final: 1 }
+        { id: 1, name: "Бэклог", is_final: 0 },
+        { id: 2, name: "В работе", is_final: 0 },
+        { id: 3, name: "На проверке", is_final: 0 },
+        { id: 4, name: "Готово", is_final: 1 }
     ],
     tasks: [
-        { id: 152, project_id: 2, status_id: 5, title: "Написать API для задач", description: "Реализовать CRUD", priority: "high", due_date: "2025-12-10", assignee_id: 1, dependencies: [] },
-        { id: 153, project_id: 2, status_id: 6, title: "Сделать проверку зависимостей", description: "Тестовая задача", priority: "medium", due_date: "2025-12-25", assignee_id: 2, dependencies: [152] },
-        { id: 154, project_id: 2, status_id: 5, title: "Сверстать новую страницу", description: "", priority: "low", due_date: null, assignee_id: null, dependencies: [] }
+        { id: 138, project_id: 1, status_id: 1, title: "Спроектировать схему базы данных", priority: "high", due_date: "2025-12-14", assignee_id: 1, assignee_name: "Иван Петров" },
+        { id: 142, project_id: 1, status_id: 2, title: "Реализовать авторизацию на PHP", priority: "medium", due_date: "2025-12-19", assignee_id: 2, assignee_name: "Мария Соколова" }
     ]
 };

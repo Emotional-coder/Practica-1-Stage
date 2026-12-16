@@ -45,13 +45,13 @@
     <div class="page-head">
       <div>
         <p class="breadcrumbs">
-          <a href="projects.html">Проекты</a> / <a href="project.html">Сайт компании</a> / Kanban
+          <a href="projects.html">Проекты</a> / <span id="project-name-breadcrumb">Проект</span> / Kanban
         </p>
         <h1>Kanban-доска</h1>
-        <p class="muted small" style="margin:0">Проект «Сайт компании»</p>
+        <p class="muted small" style="margin:0">Проект: <span id="project-name">…</span></p>
       </div>
       <div class="page-head__actions">
-        <button class="btn" type="button">Настройки колонок</button>
+        <button class="btn" type="button" id="btn-refresh">Обновить</button>
         <button class="btn btn--primary" type="button" id="btn-open-create-task">+ Новая задача</button>
       </div>
     </div>
@@ -94,6 +94,13 @@
     </form>
 
     <div class="board-wrap">
+      <div id="board-loader" style="display:none; grid-template-columns:repeat(4,1fr); gap:16px; padding-bottom:20px;">
+        <div class="skeleton" style="height:400px; border-radius:10px;"></div>
+        <div class="skeleton" style="height:400px; border-radius:10px;"></div>
+        <div class="skeleton" style="height:400px; border-radius:10px;"></div>
+        <div class="skeleton" style="height:400px; border-radius:10px;"></div>
+      </div>
+
       <section class="board" id="kanban-board" aria-label="Kanban-доска"></section>
     </div>
   </main>
@@ -109,10 +116,12 @@
     </div>
     <div class="modal__body">
       <p class="muted small" style="margin-bottom: 16px;">ID задачи: <span id="modal-task-id"></span></p>
+
       <div class="field">
         <label class="label" for="modal-desc">Описание</label>
         <textarea class="textarea" id="modal-desc"></textarea>
       </div>
+
       <div class="field">
         <label class="label" for="modal-priority">Приоритет</label>
         <select class="select" id="modal-priority">
@@ -123,22 +132,48 @@
       </div>
 
       <div class="field">
-        <label class="label">Чек-лист</label>
-        <div class="checklist" style="margin-bottom: 8px;">
-          <label class="check"><input type="checkbox" checked> Создать таблицу</label>
-          <label class="check"><input type="checkbox"> Написать API</label>
+        <label class="label">Зависимости (предшествующие задачи)</label>
+        <div id="modal-deps-list" style="margin-bottom: 8px; font-size: 13px;"></div>
+        <div class="row">
+          <select class="select" id="modal-dep-select" style="flex:1;">
+            <option value="">Выберите задачу...</option>
+          </select>
+          <button class="btn btn--sm" type="button" id="btn-add-dep">Добавить</button>
         </div>
-        <input class="input" type="text" placeholder="Добавить пункт..." style="font-size: 13px;">
       </div>
 
       <div class="field">
-        <label class="label">Комментарии (2)</label>
-        <div style="background: var(--c-surface-2); padding: 10px; border-radius: 6px; margin-bottom: 8px; font-size: 13px;">
-          <strong>Мария:</strong> Привет! Я взяла эту задачу в работу.
+        <label class="label">Чек-лист (<span id="modal-checklist-count">0</span>)</label>
+        <div class="checklist" id="modal-checklist-list" style="margin-bottom: 8px;"></div>
+        <div class="row">
+          <input class="input" type="text" id="new-checklist-text" placeholder="Добавить пункт..." style="flex:1; font-size: 13px;">
+          <button class="btn btn--sm" type="button" id="btn-add-checklist">+</button>
         </div>
-        <textarea class="textarea" placeholder="Написать комментарий..." style="min-height: 60px; font-size: 13px;"></textarea>
       </div>
 
+      <div class="field">
+        <label class="label">Трудозатраты (<span id="modal-time-total">0 мин</span>)</label>
+        <div id="modal-time-list" style="margin-bottom: 8px; font-size: 13px;"></div>
+        <div class="row" style="margin-bottom: 6px;">
+          <input class="input" type="number" id="new-time-minutes" min="1" placeholder="Минуты" style="width: 110px;">
+          <input class="input" type="text" id="new-time-comment" placeholder="Комментарий" style="flex:1;">
+          <button class="btn btn--sm" type="button" id="btn-add-time">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Комментарии (<span id="modal-comments-count">0</span>)</label>
+        <div id="modal-comments-list" style="margin-bottom: 8px;"></div>
+        <div class="row">
+          <textarea class="textarea" id="new-comment-body" placeholder="Написать комментарий..." style="min-height: 50px; font-size: 13px;"></textarea>
+          <button class="btn btn--sm" type="button" id="btn-add-comment">Отправить</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">История изменений</label>
+        <ul class="timeline" id="modal-history-list" style="margin-top: 8px;"></ul>
+      </div>
     </div>
     <div class="modal__foot">
       <button class="btn" id="modal-cancel">Отмена</button>
@@ -166,8 +201,6 @@
         <label class="label" for="new-task-assignee">Исполнитель</label>
         <select class="select" id="new-task-assignee">
           <option value="">Без исполнителя</option>
-          <option value="1">Иван Петров</option>
-          <option value="2">Мария Соколова</option>
         </select>
       </div>
       <div class="field">
@@ -191,6 +224,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/kanban.js"></script>
 </body>
 </html>

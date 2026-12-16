@@ -9,8 +9,9 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-$userId = $_SESSION['user_id'];
-$data = json_decode(file_get_contents('php://input'), true);
+$userId = (int)$_SESSION['user_id'];
+$userRole = (int)($_SESSION['user_role'] ?? 3);
+$data = json_decode(file_get_contents('php://input'), true) ?? [];
 
 $taskId = (int)($data['task_id'] ?? 0);
 $newStatusId = (int)($data['status_id'] ?? 0);
@@ -31,19 +32,21 @@ try {
 
     if (!$task) throw new Exception('Задача не найдена');
 
-    $stmt = $pdo->prepare("SELECT 1 FROM project_members WHERE project_id = ? AND user_id = ?");
-    $stmt->execute([$task['project_id'], $userId]);
-    if (!$stmt->fetch()) throw new Exception('Нет прав на изменение этой задачи');
+    if ($userRole !== 1) {
+        $stmt = $pdo->prepare("SELECT 1 FROM project_members WHERE project_id = ? AND user_id = ?");
+        $stmt->execute([$task['project_id'], $userId]);
+        if (!$stmt->fetch()) throw new Exception('Нет прав на изменение этой задачи');
+    }
 
     $stmt = $pdo->prepare("SELECT project_id, is_final FROM statuses WHERE id = ?");
     $stmt->execute([$newStatusId]);
     $newStatus = $stmt->fetch();
 
-    if (!$newStatus || $newStatus['project_id'] !== $task['project_id']) {
+    if (!$newStatus || (int)$newStatus['project_id'] !== (int)$task['project_id']) {
         throw new Exception('Выбранная колонка принадлежит другому проекту');
     }
 
-    if ($newStatus['is_final']) {
+    if ((int)$newStatus['is_final'] === 1) {
         $stmt = $pdo->prepare("
             SELECT t.title FROM task_dependencies td
             JOIN tasks t ON td.depends_on_task_id = t.id

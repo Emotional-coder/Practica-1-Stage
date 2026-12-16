@@ -11,13 +11,7 @@
 <body>
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="my-tasks.html">
-      <span class="brand__mark" aria-hidden="true">P</span> ProjectHub
-    </a>
-    <form class="topbar__search" role="search">
-      <label class="sr-only" for="q">Поиск</label>
-      <input class="input" id="q" name="q" type="search" placeholder="Поиск задач и проектов…">
-    </form>
+    <a class="brand" href="my-tasks.html"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</a>
     <span class="spacer"></span>
     <a class="user-chip" href="profile.html">
       <span class="avatar" aria-hidden="true">ИП</span><span>Иван Петров</span>
@@ -39,7 +33,7 @@
       <a class="nav__link" href="admin-log.html">Журнал</a>
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link is-active" href="profile.html" aria-current="page">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
@@ -50,50 +44,49 @@
 
     <div class="grid-2">
       <section class="card">
-        <div class="card__head">
-          <h2 class="card__title">Личные данные</h2>
-        </div>
+        <div class="card__head"><h2 class="card__title">Личные данные</h2></div>
         <div class="card__body">
-          <div class="field">
-            <label for="prof-name">Имя и фамилия</label>
-            <input class="input" id="prof-name" type="text" value="Иван Петров">
-          </div>
-          <div class="field">
-            <label for="prof-email">E-mail</label>
-            <input class="input" id="prof-email" type="email" value="ivan.petrov@example.com">
-          </div>
-          <div class="field">
-            <label for="prof-role">Роль в системе</label>
-            <input class="input" id="prof-role" type="text" value="Руководитель проекта" disabled>
-            <span class="hint">Роль может изменить только администратор.</span>
-          </div>
-          <button class="btn btn--primary" type="button">Сохранить изменения</button>
+          <form id="profile-form">
+            <div class="field">
+              <label for="prof-name">Имя и фамилия</label>
+              <input class="input" id="prof-name" type="text" required>
+            </div>
+            <div class="field">
+              <label for="prof-email">E-mail</label>
+              <input class="input" id="prof-email" type="email" required>
+            </div>
+            <div class="field">
+              <label for="prof-role">Роль в системе</label>
+              <input class="input" id="prof-role" type="text" disabled>
+            </div>
+            <button class="btn btn--primary" type="submit">Сохранить изменения</button>
+          </form>
         </div>
       </section>
 
       <section class="card">
-        <div class="card__head">
-          <h2 class="card__title">Смена пароля</h2>
-        </div>
+        <div class="card__head"><h2 class="card__title">Смена пароля</h2></div>
         <div class="card__body">
-          <div class="field">
-            <label for="prof-old-pass">Текущий пароль</label>
-            <input class="input" id="prof-old-pass" type="password" placeholder="Введите текущий пароль">
-          </div>
-          <div class="field">
-            <label for="prof-new-pass">Новый пароль</label>
-            <input class="input" id="prof-new-pass" type="password" placeholder="Минимум 8 символов">
-          </div>
-          <div class="field">
-            <label for="prof-confirm-pass">Повторите новый пароль</label>
-            <input class="input" id="prof-confirm-pass" type="password" placeholder="Повторите пароль">
-          </div>
-          <button class="btn" type="button">Обновить пароль</button>
+          <form id="password-form">
+            <div class="field">
+              <label for="prof-old-pass">Текущий пароль</label>
+              <input class="input" id="prof-old-pass" type="password" required>
+            </div>
+            <div class="field">
+              <label for="prof-new-pass">Новый пароль</label>
+              <input class="input" id="prof-new-pass" type="password" minlength="6" required>
+            </div>
+            <button class="btn" type="submit">Обновить пароль</button>
+          </form>
         </div>
       </section>
     </div>
   </main>
 </div>
+
+<div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;"></div>
+
 <script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
 </body>
 </html>

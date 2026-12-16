@@ -37,41 +37,37 @@
       <a class="nav__link" href="admin-log.html">Журнал</a>
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link" href="profile.html">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
   <main class="main" id="main">
     <div class="page-head">
       <h1>Мои задачи</h1>
-      <div class="page-head__actions">
-        <button class="btn btn--primary" type="button">+ Новая задача</button>
-      </div>
     </div>
 
     <div class="stats" style="margin-bottom:24px">
       <div class="stat">
         <p class="stat__label">Всего задач</p>
-        <p class="stat__value">12</p>
+        <p class="stat__value" id="stat-total">0</p>
       </div>
       <div class="stat stat--danger">
         <p class="stat__label">Просрочено</p>
-        <p class="stat__value">2</p>
+        <p class="stat__value" id="stat-overdue">0</p>
       </div>
       <div class="stat">
-        <p class="stat__label">На сегодня</p>
-        <p class="stat__value">3</p>
+        <p class="stat__label">В работе</p>
+        <p class="stat__value" id="stat-doing">0</p>
       </div>
       <div class="stat stat--success">
-        <p class="stat__label">Выполнено за неделю</p>
-        <p class="stat__value">8</p>
+        <p class="stat__label">Выполнено</p>
+        <p class="stat__value" id="stat-done">0</p>
       </div>
     </div>
 
     <section class="card">
       <div class="card__head">
         <h2 class="card__title">Активные задачи</h2>
-        <button class="btn btn--ghost btn--sm" type="button">Фильтры</button>
       </div>
       <div class="card__body" style="padding:0">
         <div class="table-wrap">
@@ -85,35 +81,8 @@
                 <th scope="col">Приоритет</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><a href="task.html">Реализовать авторизацию на PHP</a></td>
-                <td>Сайт компании</td>
-                <td><span class="badge badge--doing">В работе</span></td>
-                <td><span class="badge badge--danger">Просрочено (14.12)</span></td>
-                <td><span class="badge badge--warning">Высокий</span></td>
-              </tr>
-              <tr>
-                <td><a href="task.html">Свёрстать главную страницу</a></td>
-                <td>Сайт компании</td>
-                <td><span class="badge badge--doing">В работе</span></td>
-                <td>18.12</td>
-                <td><span class="badge badge--warning">Высокий</span></td>
-              </tr>
-              <tr>
-                <td><a href="task.html">Согласовать структуру навигации</a></td>
-                <td>Сайт компании</td>
-                <td><span class="badge badge--review">На проверке</span></td>
-                <td>15.12</td>
-                <td><span class="badge badge--muted">Средний</span></td>
-              </tr>
-              <tr>
-                <td><a href="task.html">Составить смету проекта</a></td>
-                <td>Мобильное приложение</td>
-                <td><span class="badge badge--done">Готово</span></td>
-                <td>10.12</td>
-                <td><span class="badge badge--muted">Средний</span></td>
-              </tr>
+            <tbody id="my-tasks-tbody">
+              <tr><td colspan="5" class="muted">Загрузка...</td></tr>
             </tbody>
           </table>
         </div>
@@ -121,6 +90,8 @@
     </section>
   </main>
 </div>
+
 <script src="js/auth.js"></script>
+<script src="js/my-tasks.js"></script>
 </body>
 </html>

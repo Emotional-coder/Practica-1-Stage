@@ -13,27 +13,42 @@
   <section class="auth__card card" aria-labelledby="reg-title">
     <div class="auth__brand"><span class="brand__mark" aria-hidden="true">P</span> ProjectHub</div>
     <h1 id="reg-title">Создать аккаунт</h1>
-    <form action="my-tasks.html" method="get" novalidate>
+
+    <form id="register-form" novalidate>
       <div class="field">
-        <label for="reg-name">Имя и фамилия</label>
-        <input class="input" id="reg-name" type="text" placeholder="Иван Петров" required>
+        <label for="reg-name">Имя и фамилия *</label>
+        <input class="input" id="reg-name" name="name" type="text" placeholder="Иван Петров" required>
       </div>
+
       <div class="field">
-        <label for="reg-email">E-mail</label>
-        <input class="input" id="reg-email" type="email" placeholder="ivan@example.com" required>
+        <label for="reg-email">E-mail *</label>
+        <input class="input" id="reg-email" name="email" type="email" placeholder="ivan@example.com" required>
       </div>
+
       <div class="field">
-        <label for="reg-password">Пароль</label>
-        <input class="input input--error" id="reg-password" type="password" aria-describedby="pw-err" aria-invalid="true">
-        <span class="error-text" id="pw-err">Пароль должен содержать не менее 8 символов</span>
+        <label for="reg-password">Пароль *</label>
+        <input class="input" id="reg-password" name="password" type="password" placeholder="Минимум 6 символов" required>
+        <span class="hint">Минимум 6 символов</span>
       </div>
+
       <div class="field">
-        <label class="check"><input type="checkbox" required> Согласен с правилами</label>
+        <label for="reg-password-repeat">Повторите пароль *</label>
+        <input class="input" id="reg-password-repeat" name="password_repeat" type="password" required>
       </div>
-      <button class="btn btn--primary btn--block" type="submit">Зарегистрироваться</button>
+
+      <div class="field">
+        <label class="check"><input type="checkbox" id="reg-agree" required> Согласен с правилами</label>
+      </div>
+
+      <button class="btn btn--primary btn--block" type="submit" id="reg-submit">Зарегистрироваться</button>
     </form>
+
     <p class="auth__foot">Уже есть аккаунт? <a href="index.html">Войти</a></p>
   </section>
 </main>
+
+<div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;"></div>
+
+<script src="js/register.js"></script>
 </body>
 </html>

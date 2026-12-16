@@ -37,7 +37,7 @@
       <a class="nav__link" href="admin-log.html">Журнал</a>
       <p class="nav__label">Аккаунт</p>
       <a class="nav__link" href="profile.html">Профиль</a>
-      <a class="nav__link" href="index.html">Выйти</a>
+      <a class="nav__link" href="index.html" id="logout-btn">Выйти</a>
     </nav>
   </aside>
 
@@ -45,94 +45,44 @@
     <div class="page-head">
       <h1>Проекты</h1>
       <div class="page-head__actions">
-        <button class="btn btn--primary" type="button">+ Новый проект</button>
+        <button class="btn btn--primary" type="button" id="btn-new-project">+ Новый проект</button>
       </div>
     </div>
 
-    <div class="cards">
-      <!-- Проект 1 -->
-      <article class="card">
-        <div class="card__head">
-          <h2 class="card__title"><a href="project.html">Сайт компании</a></h2>
-          <span class="badge badge--doing">В работе</span>
-        </div>
-        <div class="card__body">
-          <p class="muted small" style="margin-bottom:16px">Разработка корпоративного сайта с личным кабинетом и интеграцией с CRM.</p>
-          <div class="row small" style="margin-bottom:6px">
-            <span>Прогресс</span>
-            <span class="spacer"></span>
-            <span class="muted">42%</span>
-          </div>
-          <div class="progress" style="margin-bottom:16px">
-            <div class="progress__bar" style="width:42%"></div>
-          </div>
-          <div class="row">
-            <div class="row" style="gap:-4px">
-              <span class="avatar" title="Иван Петров">ИП</span>
-              <span class="avatar" title="Мария Соколова">МС</span>
-              <span class="avatar" title="Алексей Кузнецов">АК</span>
-            </div>
-            <span class="spacer"></span>
-            <a href="kanban.html" class="btn btn--sm">Открыть доску</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Проект 2 -->
-      <article class="card">
-        <div class="card__head">
-          <h2 class="card__title"><a href="project.html">Мобильное приложение</a></h2>
-          <span class="badge badge--todo">Бэклог</span>
-        </div>
-        <div class="card__body">
-          <p class="muted small" style="margin-bottom:16px">Создание MVP кроссплатформенного приложения для доставки еды.</p>
-          <div class="row small" style="margin-bottom:6px">
-            <span>Прогресс</span>
-            <span class="spacer"></span>
-            <span class="muted">10%</span>
-          </div>
-          <div class="progress" style="margin-bottom:16px">
-            <div class="progress__bar" style="width:10%"></div>
-          </div>
-          <div class="row">
-            <div class="row" style="gap:-4px">
-              <span class="avatar" title="Иван Петров">ИП</span>
-              <span class="avatar" title="Елена Смирнова">ЕС</span>
-            </div>
-            <span class="spacer"></span>
-            <a href="kanban.html" class="btn btn--sm">Открыть доску</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Проект 3 -->
-      <article class="card">
-        <div class="card__head">
-          <h2 class="card__title"><a href="project.html">Ребрендинг</a></h2>
-          <span class="badge badge--done">Завершен</span>
-        </div>
-        <div class="card__body">
-          <p class="muted small" style="margin-bottom:16px">Обновление логотипа, фирменных цветов и брендбука компании.</p>
-          <div class="row small" style="margin-bottom:6px">
-            <span>Прогресс</span>
-            <span class="spacer"></span>
-            <span class="muted">100%</span>
-          </div>
-          <div class="progress" style="margin-bottom:16px">
-            <div class="progress__bar progress__bar--done" style="width:100%"></div>
-          </div>
-          <div class="row">
-            <div class="row">
-              <span class="avatar" title="Мария Соколова">МС</span>
-            </div>
-            <span class="spacer"></span>
-            <a href="kanban.html" class="btn btn--sm">Открыть доску</a>
-          </div>
-        </div>
-      </article>
+    <div id="projects-loader" class="state" style="display:none;">
+      <p class="state__title">Загрузка проектов...</p>
     </div>
+
+    <div class="cards" id="projects-container"></div>
   </main>
 </div>
+
+<div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;"></div>
+
+<div class="modal-overlay" id="create-project-modal">
+  <div class="modal">
+    <div class="modal__head">
+      <h2 class="modal__title">Новый проект</h2>
+      <button class="btn btn--ghost btn--sm" id="create-project-close">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label class="label" for="new-project-title">Название проекта *</label>
+        <input class="input" id="new-project-title" type="text" placeholder="Введите название...">
+      </div>
+      <div class="field">
+        <label class="label" for="new-project-desc">Описание</label>
+        <textarea class="textarea" id="new-project-desc" placeholder="Краткое описание проекта..."></textarea>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" id="create-project-cancel">Отмена</button>
+      <button class="btn btn--primary" id="create-project-save">Создать</button>
+    </div>
+  </div>
+</div>
+
 <script src="js/auth.js"></script>
+<script src="js/projects.js"></script>
 </body>
 </html>
