@@ -77,9 +77,9 @@ MySQL 8.0
 
 Тестовые аккаунты 
 Для проверки авторизации используйте:
- Руководитель: `ivan@example.com` / пароль: `password123`
- Участник: `maria@example.com` / пароль: `password123`
- Администратор: `alexey@example.com` / пароль: `password123`
+ Руководитель: `ivan@example.com` / пароль: `password`
+ Участник: `maria@example.com` / пароль: `password`
+ Администратор: `alexey@example.com` / пароль: `password`
 
 ## Документация API
 
