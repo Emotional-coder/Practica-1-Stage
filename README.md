@@ -179,3 +179,14 @@ Drag-and-Drop: <img width="1670" height="766" alt="Kanban-switch" src="https://g
 Наличие созданного проекта:<img width="333" height="247" alt="image4" src="https://github.com/user-attachments/assets/3f5a6c0c-56a7-4f5a-bf21-f03ed7ca9bca" />
 
 Изменение задачи(до и после): <img width="1010" height="776" alt="2026-14-12" src="https://github.com/user-attachments/assets/59209be5-3a1c-48f8-861b-65a00cdd3ca6" /> <img width="419" height="191" alt="image2" src="https://github.com/user-attachments/assets/39c683ac-151f-4a24-b630-f12f914c0287" />
+
+## Этап 4. Интеграция и защита
+
+Фронтенд полностью подключён к PHP API и базе данных MySQL. Тестовые данные (`mock-data.js`) в рабочем режиме не используются.
+
+### Инструкция по запуску
+1. Запустите MySQL (в нашем окружении используется порт `3307`), импортируйте `db/schema.sql` и `db/seed.sql`.
+2. В `api/db.php` укажите актуальные хост, порт, пользователя и пароль от БД.
+3. Из корня проекта запустите встроенный сервер PHP:
+   ```bash
+   php -S localhost:8000
