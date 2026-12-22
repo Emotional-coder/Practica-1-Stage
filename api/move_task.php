@@ -26,43 +26,92 @@ if ($taskId === 0 || $newStatusId === 0) {
 try {
     $pdo->beginTransaction();
 
-    $stmt = $pdo->prepare("SELECT project_id, status_id FROM tasks WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT project_id FROM tasks WHERE id = ?");
     $stmt->execute([$taskId]);
-    $task = $stmt->fetch();
+    $row = $stmt->fetch();
+    if (!$row) throw new Exception('Задача не найдена');
+    $projectId = (int)$row['project_id'];
 
+    $stmt = $pdo->prepare("
+        SELECT id, project_id, status_id, position
+        FROM tasks
+        WHERE project_id = ?
+        ORDER BY id
+        FOR UPDATE
+    ");
+    $stmt->execute([$projectId]);
+    $allTasks = $stmt->fetchAll();
+    $task = null;
+    foreach ($allTasks as $r) {
+        if ((int)$r['id'] === $taskId) {
+            $task = $r;
+            break;
+        }
+    }
     if (!$task) throw new Exception('Задача не найдена');
 
     if ($userRole !== 1) {
         $stmt = $pdo->prepare("SELECT 1 FROM project_members WHERE project_id = ? AND user_id = ?");
-        $stmt->execute([$task['project_id'], $userId]);
-        if (!$stmt->fetch()) throw new Exception('Нет прав на изменение этой задачи');
+        $stmt->execute([$projectId, $userId]);
+        if (!$stmt->fetch()) {
+            throw new Exception('Нет прав на изменение этой задачи');
+        }
     }
 
-    $stmt = $pdo->prepare("SELECT project_id, is_final FROM statuses WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT id, project_id, is_final FROM statuses WHERE id = ?");
     $stmt->execute([$newStatusId]);
     $newStatus = $stmt->fetch();
 
-    if (!$newStatus || (int)$newStatus['project_id'] !== (int)$task['project_id']) {
+    if (!$newStatus || (int)$newStatus['project_id'] !== $projectId) {
         throw new Exception('Выбранная колонка принадлежит другому проекту');
     }
 
     if ((int)$newStatus['is_final'] === 1) {
         $stmt = $pdo->prepare("
-            SELECT t.title FROM task_dependencies td
-            JOIN tasks t ON td.depends_on_task_id = t.id
-            JOIN statuses s ON t.status_id = s.id
+            SELECT t.title
+            FROM task_dependencies td
+            JOIN tasks t ON t.id = td.depends_on_task_id
+            JOIN statuses s ON s.id = t.status_id
             WHERE td.task_id = ? AND s.is_final = 0
         ");
         $stmt->execute([$taskId]);
-        $unfinishedDeps = $stmt->fetchAll();
+        $unfinished = $stmt->fetchAll();
 
-        if (count($unfinishedDeps) > 0) {
-            throw new Exception('Нельзя завершить задачу. Сначала выполните: ' . $unfinishedDeps[0]['title']);
+        if (count($unfinished) > 0) {
+            throw new Exception('Нельзя завершить задачу. Сначала выполните: ' . $unfinished[0]['title']);
         }
     }
 
-    $stmt = $pdo->prepare("UPDATE tasks SET status_id = ?, position = ? WHERE id = ?");
-    $stmt->execute([$newStatusId, $newPosition, $taskId]);
+    $cols = [];
+    foreach ($allTasks as $r) {
+        $cols[(int)$r['status_id']][] = (int)$r['id'];
+    }
+
+    $oldStatus = (int)$task['status_id'];
+
+    if (isset($cols[$oldStatus])) {
+        $cols[$oldStatus] = array_values(array_filter(
+            $cols[$oldStatus],
+            fn($id) => $id !== $taskId
+        ));
+    }
+
+    $newCol = $cols[$newStatusId] ?? [];
+    $posIndex = max(0, min($newPosition - 1, count($newCol)));
+    array_splice($newCol, $posIndex, 0, [$taskId]);
+    $cols[$newStatusId] = $newCol;
+
+    $stmt = $pdo->prepare("UPDATE tasks SET status_id = ? WHERE id = ?");
+    $stmt->execute([$newStatusId, $taskId]);
+
+    $upd = $pdo->prepare("UPDATE tasks SET position = ? WHERE id = ?");
+    foreach ($cols as $statusId => $ids) {
+        $pos = 1;
+        foreach ($ids as $id) {
+            $upd->execute([$pos, $id]);
+            $pos++;
+        }
+    }
 
     $stmt = $pdo->prepare("INSERT INTO task_history (task_id, user_id, action) VALUES (?, ?, 'Переместил задачу')");
     $stmt->execute([$taskId, $userId]);
@@ -71,7 +120,9 @@ try {
     echo json_encode(['message' => 'Задача перемещена']);
 
 } catch (Exception $e) {
-    $pdo->rollBack();
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     http_response_code(400);
     echo json_encode(['error' => $e->getMessage()]);
 }

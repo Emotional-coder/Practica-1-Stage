@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         content.style.display = 'none';
 
         try {
-            const meRes = await api('http://localhost:8000/api/me.php');
+            const meRes = await api('/api/me.php');
             if (!meRes) return;
             if (!meRes.response.ok || !meRes.data.authenticated) {
                 window.location.href = 'index.html';
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             me = meRes.data.user;
 
-            const projRes = await api('http://localhost:8000/api/projects.php');
+            const projRes = await api('/api/projects.php');
             if (!projRes) return;
             if (!projRes.response.ok) throw new Error(projRes.data.error || 'Ошибка загрузки проектов');
 
@@ -96,12 +96,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
 
-            const tasksRes = await api(`http://localhost:8000/api/tasks.php?project_id=${currentProjectId}`);
+            const tasksRes = await api(`/api/tasks.php?project_id=${currentProjectId}`);
             if (!tasksRes) return;
             if (!tasksRes.response.ok) throw new Error(tasksRes.data.error || 'Ошибка загрузки задач');
             const tasks = tasksRes.data.tasks || [];
 
-            const memRes = await api(`http://localhost:8000/api/members.php?project_id=${currentProjectId}`);
+            const memRes = await api(`/api/members.php?project_id=${currentProjectId}`);
             if (!memRes) return;
             if (!memRes.response.ok) throw new Error(memRes.data.error || 'Ошибка загрузки участников');
             members = memRes.data.members || [];
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!confirm(`Удалить ${name} из проекта?`)) return;
 
                 try {
-                    const res = await api('http://localhost:8000/api/members.php', {
+                    const res = await api('/api/members.php', {
                         method: 'DELETE',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!email) return;
 
         try {
-            const res = await api('http://localhost:8000/api/members.php', {
+            const res = await api('/api/members.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         logoutBtn.addEventListener('click', async (e) => {
             e.preventDefault();
             try {
-                await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' });
+                await fetch('/api/logout.php', { method: 'POST', credentials: 'include' });
             } catch (e) {}
             window.location.href = 'index.html';
         });

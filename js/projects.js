@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (container) container.innerHTML = '';
 
         try {
-            const response = await fetch('http://localhost:8000/api/projects.php', {
+            const response = await fetch('/api/projects.php', {
                 method: 'GET',
                 credentials: 'include'
             });
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            const response = await fetch('http://localhost:8000/api/projects.php', {
+            const response = await fetch('/api/projects.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         logoutBtn.addEventListener('click', async (e) => {
             e.preventDefault();
             try {
-                await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' });
+                await fetch('/api/logout.php', { method: 'POST', credentials: 'include' });
             } catch (e) {}
             window.location.href = 'index.html';
         });

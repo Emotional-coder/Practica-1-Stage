@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function loadProfile() {
-        const res = await fetch('http://localhost:8000/api/profile.php', { credentials: 'include' });
+        const res = await fetch('/api/profile.php', { credentials: 'include' });
         if (res.status === 401) { window.location.href = 'index.html'; return; }
         const data = await res.json();
         if (!res.ok) { showToast(data.error || 'Ошибка', 'error'); return; }
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     profileForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const res = await fetch('http://localhost:8000/api/profile.php', {
+        const res = await fetch('/api/profile.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     passwordForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const res = await fetch('http://localhost:8000/api/profile.php', {
+        const res = await fetch('/api/profile.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
         e.preventDefault();
-        try { await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
+        try { await fetch('/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
         window.location.href = 'index.html';
     });
 

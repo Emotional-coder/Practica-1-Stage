@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadUsers() {
         try {
-            const res = await fetch('http://localhost:8000/api/admin_users.php', { credentials: 'include' });
+            const res = await fetch('/api/admin_users.php', { credentials: 'include' });
             if (res.status === 401) { window.location.href = 'index.html'; return; }
             const data = await res.json();
 
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function updateUser(userId, payload) {
-        const res = await fetch('http://localhost:8000/api/admin_users.php', {
+        const res = await fetch('/api/admin_users.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
         e.preventDefault();
-        try { await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
+        try { await fetch('/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
         window.location.href = 'index.html';
     });
 

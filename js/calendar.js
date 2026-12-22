@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         content.style.display = 'none';
 
         try {
-            const projData = await apiGet('http://localhost:8000/api/projects.php');
+            const projData = await apiGet('/api/projects.php');
             const projects = projData.projects || [];
             if (projects.length === 0) throw new Error('Нет доступных проектов');
 
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!projectId) return;
         localStorage.setItem('currentProjectId', String(projectId));
 
-        const data = await apiGet(`http://localhost:8000/api/tasks.php?project_id=${projectId}`);
+        const data = await apiGet(`/api/tasks.php?project_id=${projectId}`);
         allTasks = data.tasks || [];
 
         renderCalendar(allTasks);
@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
         e.preventDefault();
         try {
-            await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' });
+            await fetch('/api/logout.php', { method: 'POST', credentials: 'include' });
         } catch (e) {}
         window.location.href = 'index.html';
     });

@@ -63,14 +63,14 @@ document.addEventListener('DOMContentLoaded', () => {
         content.style.display = 'none';
 
         try {
-            const data = await apiGet(`http://localhost:8000/api/task.php?id=${taskId}`);
+            const data = await apiGet(`/api/task.php?id=${taskId}`);
             currentTask = data.task;
 
             renderTask();
             loader.style.display = 'none';
             content.style.display = 'grid';
 
-            const stData = await apiGet(`http://localhost:8000/api/statuses.php?project_id=${currentTask.project_id}`);
+            const stData = await apiGet(`/api/statuses.php?project_id=${currentTask.project_id}`);
             renderStatuses(stData.statuses || []);
 
             await Promise.all([
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadChecklists() {
         const list = document.getElementById('chk-list');
-        const data = await apiGet(`http://localhost:8000/api/checklists.php?task_id=${taskId}`);
+        const data = await apiGet(`/api/checklists.php?task_id=${taskId}`);
         const items = data.checklists || [];
         document.getElementById('chk-count').textContent = items.length;
 
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         list.querySelectorAll('.chk-toggle').forEach(cb => {
             cb.addEventListener('change', async () => {
-                const res = await apiSend('http://localhost:8000/api/checklists.php', 'PATCH', {
+                const res = await apiSend('/api/checklists.php', 'PATCH', {
                     id: parseInt(cb.dataset.id, 10),
                     is_done: cb.checked
                 });
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const input = document.getElementById('new-chk');
         const text = input.value.trim();
         if (!text) return;
-        const res = await apiSend('http://localhost:8000/api/checklists.php', 'POST', {
+        const res = await apiSend('/api/checklists.php', 'POST', {
             task_id: taskId,
             text
         });
@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadComments() {
         const box = document.getElementById('comments-list');
-        const data = await apiGet(`http://localhost:8000/api/comments.php?task_id=${taskId}`);
+        const data = await apiGet(`/api/comments.php?task_id=${taskId}`);
         const comments = data.comments || [];
         document.getElementById('comments-count').textContent = comments.length;
 
@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const input = document.getElementById('new-comment');
         const body = input.value.trim();
         if (!body) return;
-        const res = await apiSend('http://localhost:8000/api/comments.php', 'POST', {
+        const res = await apiSend('/api/comments.php', 'POST', {
             task_id: taskId,
             body
         });
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadHistory() {
         const list = document.getElementById('history-list');
-        const data = await apiGet(`http://localhost:8000/api/history.php?task_id=${taskId}`);
+        const data = await apiGet(`/api/history.php?task_id=${taskId}`);
         const hist = data.history || [];
         if (hist.length === 0) {
             list.innerHTML = '<li class="muted small">История пуста</li>';
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadTime() {
         const list = document.getElementById('time-list');
         const totalEl = document.getElementById('time-total');
-        const data = await apiGet(`http://localhost:8000/api/time.php?task_id=${taskId}`);
+        const data = await apiGet(`/api/time.php?task_id=${taskId}`);
         const entries = data.entries || [];
         const total = Number(data.total_minutes || 0);
 
@@ -264,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast('Укажите минуты', 'error');
             return;
         }
-        const res = await apiSend('http://localhost:8000/api/time.php', 'POST', {
+        const res = await apiSend('/api/time.php', 'POST', {
             task_id: taskId,
             minutes,
             comment
@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const priority = document.getElementById('edit-priority').value;
         const newStatusId = parseInt(document.getElementById('edit-status').value, 10);
 
-        const res = await apiSend('http://localhost:8000/api/update_task.php', 'POST', {
+        const res = await apiSend('/api/update_task.php', 'POST', {
             task_id: taskId,
             title,
             description,
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (newStatusId && Number(newStatusId) !== Number(currentTask.status_id)) {
-            const moveRes = await apiSend('http://localhost:8000/api/move_task.php', 'POST', {
+            const moveRes = await apiSend('/api/move_task.php', 'POST', {
                 task_id: taskId,
                 status_id: newStatusId,
                 position: 1
@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
         e.preventDefault();
-        try { await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
+        try { await fetch('/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
         window.location.href = 'index.html';
     });
 

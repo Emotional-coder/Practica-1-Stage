@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', async () => {
     try {
-        const response = await fetch('http://localhost:8000/api/me.php', {
+        const response = await fetch('/api/me.php', {
             method: 'GET',
             credentials: 'include'
         });

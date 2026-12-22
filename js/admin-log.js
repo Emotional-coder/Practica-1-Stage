@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.display = 'none';
 
         try {
-            const response = await fetch('http://localhost:8000/api/admin_log.php', {
+            const response = await fetch('/api/admin_log.php', {
                 method: 'GET',
                 credentials: 'include'
             });
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
         e.preventDefault();
         try {
-            await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' });
+            await fetch('/api/logout.php', { method: 'POST', credentials: 'include' });
         } catch (e) {}
         window.location.href = 'index.html';
     });

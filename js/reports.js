@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadReports() {
         try {
-            const res = await fetch('http://localhost:8000/api/reports.php', { credentials: 'include' });
+            const res = await fetch('/api/reports.php', { credentials: 'include' });
             if (res.status === 401) { window.location.href = 'index.html'; return; }
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Ошибка');
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
         e.preventDefault();
-        try { await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
+        try { await fetch('/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
         window.location.href = 'index.html';
     });
 

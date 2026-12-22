@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadMyTasks() {
         try {
-            const response = await fetch('http://localhost:8000/api/tasks.php?mine=1', {
+            const response = await fetch('/api/tasks.php?mine=1', {
                 method: 'GET',
                 credentials: 'include'
             });
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
         e.preventDefault();
-        try { await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
+        try { await fetch('/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
         window.location.href = 'index.html';
     });
 

@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.textContent = 'Регистрация...';
 
         try {
-            const response = await fetch('http://localhost:8000/api/register.php', {
+            const response = await fetch('/api/register.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',

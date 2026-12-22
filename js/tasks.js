@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function loadProjects() {
-        const res = await fetch('http://localhost:8000/api/projects.php', { credentials: 'include' });
+        const res = await fetch('/api/projects.php', { credentials: 'include' });
         if (res.status === 401) { window.location.href = 'index.html'; return; }
         const data = await res.json();
         const projects = data.projects || [];
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tbody.innerHTML = `<tr><td colspan="6" class="muted">Загрузка...</td></tr>`;
 
         try {
-            const res = await fetch(`http://localhost:8000/api/tasks.php?project_id=${projectId}`, { credentials: 'include' });
+            const res = await fetch(`/api/tasks.php?project_id=${projectId}`, { credentials: 'include' });
             if (res.status === 401) { window.location.href = 'index.html'; return; }
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Ошибка');
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
         e.preventDefault();
-        try { await fetch('http://localhost:8000/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
+        try { await fetch('/api/logout.php', { method: 'POST', credentials: 'include' }); } catch (e) {}
         window.location.href = 'index.html';
     });
 
