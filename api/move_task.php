@@ -25,13 +25,11 @@ if ($taskId === 0 || $newStatusId === 0) {
 
 try {
     $pdo->beginTransaction();
-
     $stmt = $pdo->prepare("SELECT project_id FROM tasks WHERE id = ?");
     $stmt->execute([$taskId]);
     $row = $stmt->fetch();
     if (!$row) throw new Exception('Задача не найдена');
     $projectId = (int)$row['project_id'];
-
     $stmt = $pdo->prepare("
         SELECT id, project_id, status_id, position
         FROM tasks
@@ -41,14 +39,32 @@ try {
     ");
     $stmt->execute([$projectId]);
     $allTasks = $stmt->fetchAll();
-    $task = null;
+
+    if (count($allTasks) === 0) throw new Exception('Задача не найдена');
+
+    $cols = [];
     foreach ($allTasks as $r) {
-        if ((int)$r['id'] === $taskId) {
-            $task = $r;
+        $cols[(int)$r['status_id']][] = $r;
+    }
+    foreach ($cols as $statusId => &$list) {
+        usort($list, function ($a, $b) {
+            $pa = (int)$a['position'];
+            $pb = (int)$b['position'];
+            if ($pa !== $pb) return $pa <=> $pb;
+            return (int)$a['id'] <=> (int)$b['id'];
+        });
+        $cols[$statusId] = array_map(fn($r) => (int)$r['id'], $list);
+    }
+    unset($list);
+
+    $oldStatus = null;
+    foreach ($cols as $statusId => $ids) {
+        if (in_array($taskId, $ids, true)) {
+            $oldStatus = (int)$statusId;
             break;
         }
     }
-    if (!$task) throw new Exception('Задача не найдена');
+    if ($oldStatus === null) throw new Exception('Задача не найдена');
 
     if ($userRole !== 1) {
         $stmt = $pdo->prepare("SELECT 1 FROM project_members WHERE project_id = ? AND user_id = ?");
@@ -82,28 +98,18 @@ try {
         }
     }
 
-    $cols = [];
-    foreach ($allTasks as $r) {
-        $cols[(int)$r['status_id']][] = (int)$r['id'];
-    }
-
-    $oldStatus = (int)$task['status_id'];
-
-    if (isset($cols[$oldStatus])) {
-        $cols[$oldStatus] = array_values(array_filter(
-            $cols[$oldStatus],
-            fn($id) => $id !== $taskId
-        ));
-    }
+    $cols[$oldStatus] = array_values(array_filter($cols[$oldStatus], fn($id) => $id !== $taskId));
 
     $newCol = $cols[$newStatusId] ?? [];
     $posIndex = max(0, min($newPosition - 1, count($newCol)));
     array_splice($newCol, $posIndex, 0, [$taskId]);
     $cols[$newStatusId] = $newCol;
 
+    // Обновляем статус задачи
     $stmt = $pdo->prepare("UPDATE tasks SET status_id = ? WHERE id = ?");
     $stmt->execute([$newStatusId, $taskId]);
 
+    // Пересчитываем позиции 1..N во всех колонках проекта
     $upd = $pdo->prepare("UPDATE tasks SET position = ? WHERE id = ?");
     foreach ($cols as $statusId => $ids) {
         $pos = 1;
